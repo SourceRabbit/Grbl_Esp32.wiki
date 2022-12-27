@@ -26,4 +26,4 @@ You need it even if you are not using Trinamic stepper drivers.
 
 Use the board and settings of the following image and then click the **"Upload"** button on the IDE.
 
-![Board Settings](https://github.com/SourceRabbit/Grbl_Esp32/blob/main/Images/IDE_Board.png?raw=true)
+![Board Settings](https://github.com/SourceRabbit/GRBL_ESP32/blob/main/Images/IDE_Board.png?raw=true)
