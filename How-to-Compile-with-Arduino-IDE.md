@@ -11,13 +11,7 @@ Follow the instructions on the following link in order to setup **ESP32** in the
 
 [https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html#installing-using-arduino-ide)
 
-## Step 2 - Copy Libraries
-
-After you download the source code from this Github Repository, copy all folders from the source's **"libraries"** folder to the libraries folder of your Arduino IDE on your computer.
-
-Typically the path is something like **"C:\Users\MyName\Documents\Arduino\libraries\"** (Windows 10 Computer).
-
-## Step 3 - Compile with Arduino IDE
+## Step 2 - Compile with Arduino IDE
 
 Use the board and settings of the following image and then click the **"Upload"** button on the IDE.
 
