@@ -17,11 +17,6 @@ After you download the source code from this Github Repository, copy all folders
 
 Typically the path is something like **"C:\Users\MyName\Documents\Arduino\libraries\"** (Windows 10 Computer).
 
-You also need the **TMCStepper library**.
-Click Sketch-->Include libraries-->Manage Libraries. Then search for TMCStepper and add the library. 
-You need it even if you are not using Trinamic stepper drivers.
-
-
 ## Step 3 - Compile with Arduino IDE
 
 Use the board and settings of the following image and then click the **"Upload"** button on the IDE.
