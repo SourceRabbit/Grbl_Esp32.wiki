@@ -11,37 +11,32 @@ Commands
 
 #### M62 - M65 Digital Output Control 
 
-M62 Synchronized Digital Output On
-
-M63 Synchronized Digital Output Off
-
-M64 Immediate Digital Output On
-
-M65 Immediate Digital Output Off
+* M62 Synchronized Digital Output On
+* M63 Synchronized Digital Output Off
+* M64 Immediate Digital Output On
+* M65 Immediate Digital Output Off
 
 Use P word to indicate digital output number (0-3)
 
 Examples:
-
+```
 M62 P0
-
 M63 P0
+```
 
 #### M67 - M68 Digital Output Control 
 
-M67 Synchronized Set Analog Value
-
-M68 Immediate Set Analog Value
+* M67 Synchronized Set Analog Value
+* M68 Immediate Set Analog Value
 
 Use E word for analog output number (0-3)
-
 Use Q word for analog value in percent duty.
 
 Examples 
-
+```
 M67 E1 Q23.87 (set set output#1 to 23.87% duty)
-
 M67 E1 Q0 (to turn off the pin. 0% duty)
+```
 
 ### Pin Numbering
 
