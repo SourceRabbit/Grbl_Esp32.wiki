@@ -13,11 +13,9 @@ Software backlash compensation is the software way to subtract out the backlash.
 
 Our version of the Grbl_ESP32 features software backlash compensation. Just put the backlash distance, in millimeters, in the parameters of each axis and our controller will compensate backlash on every machine move.
 
-$180 = X Axis Backlash in mm
-$181 = Y Axis Backlash in mm
-$182 = Z Axis Backlash in mm
-$183 = A Axis Backlash in mm
-$184 = B Axis Backlash in mm
-$185 = C Axis Backlash in mm
-
-By using [Focus - CNC Control System](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm) together with the [4-Axis CNC Motherboard](https://www.sourcerabbit.com/Shop/pr-i-86-t-4-axis-cnc-motherboard.htm) you can take advantage of Software Backlash Compensation. Just put the backlash distance in millimeters in the parameters of each axis and our controller will compensate backlash on every machine move.
+$180 = X Axis Backlash in mm<br>
+$181 = Y Axis Backlash in mm<br>
+$182 = Z Axis Backlash in mm<br>
+$183 = A Axis Backlash in mm<br>
+$184 = B Axis Backlash in mm<br>
+$185 = C Axis Backlash in mm<br>
