@@ -6,5 +6,17 @@
 
 ### User Commands
 * [User I/O Commands](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#user-io-commands)
+* * [Types](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#types)
+* * * [M62 - M65 Digital Output Control](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#m62---m65-digital-output-control)
+* * * [M67 - M68 Digital Output Control](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#m67---m68-digital-output-control)
+* * [Pin Numbering](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#pin-numbering)
+* * [Synchronized](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#synchronized)
+
+
 * [Special Behaviors](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#special-behaviors)
+* * [Setup](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#setup)
+* * [Frequency](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#frequency)
+* * [Resolution](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#resolution)
+* * [Duty](https://github.com/SourceRabbit/GRBL_ESP32/wiki/User-Commands#duty)
+
 
