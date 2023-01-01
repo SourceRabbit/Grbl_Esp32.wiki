@@ -6,8 +6,3 @@ Most open source 3D printers have Grbl in their hearts. It has been adapted for 
 In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-source community by writing and releasing the early versions of Grbl to everyone ([inspired by the Arduino GCode Interpreter by Mike Ellery](http://www.contraptor.org/grbl-gcode-interpreter)). Since 2011, Grbl is pushing ahead as a community-driven open-source project under the pragmatic leadership of **Sungeun "Sonny" Jeon Ph.D.** (**@chamnit**).
 
 -----
-
-
-### Setup
-  * [Compiling with Arduino IDE](https://github.com/SourceRabbit/Grbl_Esp32/wiki/How-to-Compile-with-Arduino-IDE)
-  * [Choose Machine Type](https://github.com/SourceRabbit/Grbl_Esp32/wiki/Choose-Machine-Type)
