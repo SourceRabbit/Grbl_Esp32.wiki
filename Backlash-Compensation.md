@@ -4,7 +4,7 @@ In mechanical engineering, backlash, sometimes called lash, play, or slop, is a 
 On a CNC milling machine, Backlash can be “translated” as a non-movement when the machine reverses the direction of an axis. For example, if we put the machine to move 20 millimeters in a positive X and then move 20 millimeters in the opposite direction (negative X), if the X Axis of the machine has backlash then, exactly at the point in which the machine changes its direction the machine won’t move, and the distance will not be 20 millimeters exactly on the way back.
 
 ## How can we “fix” backlash ?
-The best way to avoid backlash, on CNC milling machines, is to use high precision ballscrews. Any other motion transmission parts such as trapezoidal and ACME leadscrews will have backlash. 
+The best way to compensate backlash, on CNC milling machines, is to use high precision ballscrews. Any other motion transmission parts such as trapezoidal and ACME leadscrews will have backlash. 
 
 Most CNC manufacturers world wide use ballscrews on their CNC machines and they all do it to avoid backlash. There are also a few using trapezoidal and ACME leadscrews with special anti-backlash nuts made from brass or Delrin. Anti-Backlash nuts are a good solution to backlash problems but their main disadvantage, compared to ballscrews, is that they wear out quickly.
 
