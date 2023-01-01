@@ -88,13 +88,3 @@ This is all done behind the scenes, you only have to provide the frequency and d
 ### Duty
 
 The duty is a percentage of the period. It you are looking for a specific pulse width, you need to determine the period, which is 1/freq. If your frequency is 100Hz  your period is 10ms. If you want a 1ms pulse, you would set the duty to 0.10%. Duty is a floating point number. A value of XX.XX will get you the highest resolution. Values above 100% are set at 100%. Negative numbers are set to 0%. 
-
-### Use With RC Servos
-
-RC Servos set their position based on the pulse length of a PWM signal. The standard frequency for RC servos PWM is 50Hz, some digital servos can handle a higher rate, but it will not improve performance in this application and could overheat some servos.
-
-The standard pulse range for RC servos is 1ms to 2ms. Some servos have a wider range.
-
-With a 50Hz frequency the period is 20ms. Therefore a 1ms pulse is 5% duty and a 2ms pulse is 10% duty. Use the 2 values to to go from one end of travel to the other. You can use values in between to go to other positions. You can experiment with a little less or more if you servos have a bigger range.
-
-You can also set the duty to 0%. This generally turns a servo off and allows it to free wheel and not draw much power.
