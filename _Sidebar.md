@@ -8,7 +8,7 @@
 * [Backlash Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
 
 ### User Commands
-* [User I/O Commands][(https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#user-io-commands)
+* [User I/O Commands](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#user-io-commands)
 * * [Types](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#types)
 * * * [M62 - M65 Digital Output Control](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#m62---m65-digital-output-control)
 * * * [M67 - M68 Digital Output Control](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#m67---m68-digital-output-control)
