@@ -17,6 +17,6 @@
 
 * [Special Behaviors](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#special-behaviors)
 * * [Setup](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#setup)
-* * [Frequency](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/wiki/User-Commands#frequency)
+* * [Frequency](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#frequency)
 * * [Resolution](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/wiki/User-Commands#resolution)
 * * [Duty](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/User-Commands#duty)
