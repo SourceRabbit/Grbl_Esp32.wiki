@@ -210,7 +210,7 @@ The steps/mm can then be calculated like this: ```steps_per_mm = (steps_per_revo
 
 Compute this value for every axis and write these settings to Grbl.
 
-#### $110, $111, $112, $113, $114 and $115 – [X,Y,Z,A,B,C] Max rate, mm/min
+### $110, $111, $112, $113, $114 and $115 – [X,Y,Z,A,B,C] Max rate, mm/min
 
 This sets the maximum rate each axis can move. Whenever Grbl plans a move, it checks whether or not the move causes any one of these individual axes to exceed their max rate. If so, it'll slow down the motion to ensure none of the axes exceed their max rate limits. This means that each axis has its own independent speed, which is extremely useful for limiting the typically slower Z-axis.
 
@@ -218,7 +218,7 @@ The simplest way to determine these values is to test each axis one at a time by
 
 NOTE: This max rate setting also sets the G0 seek rates.
 
-#### $120, $121, $122, $123, $124 and $125 – [X,Y,Z,A,B,C] Acceleration, mm/sec^2
+### $120, $121, $122, $123, $124 and $125 – [X,Y,Z,A,B,C] Acceleration, mm/sec^2
 
 This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease slower into motion, while a higher value yields tighter moves and reaches the desired feed rates much quicker. Much like the max rate setting, each axis has its own acceleration value and are independent of each other. This means that a multi-axis motion will only accelerate as quickly as the lowest contributing axis can.
 
