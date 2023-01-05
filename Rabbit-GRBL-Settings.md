@@ -235,6 +235,10 @@ Again, like the max rate setting, the simplest way to determine the values for t
 
 This sets the maximum travel from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command.
 
+### $180, $181, $182, $183, $184 and $185– [X,Y,Z,A,B,C] Backlash, mm
+
+This sets the backlash, sometimes called lash, play, or slop for each axis in mm. You can read more about the Backlash Compensation feature at [https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation
+
 ------
 
 
