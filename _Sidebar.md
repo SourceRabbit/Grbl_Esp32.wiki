@@ -1,7 +1,7 @@
 ### [Home](https://github.com/SourceRabbit/GRBL_ESP32/wiki)
 
 ### Setup
-* [How to Compile with Arduino IDE](https://github.com/SourceRabbit/Rabbit_GRBL/wikii/How-to-Compile-with-Arduino-IDE)
+* [How to Compile with Arduino IDE](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/How-to-Compile-with-Arduino-IDE)
 * [Choose Machine Type](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Choose-Machine-Type)
 
 ### Advanced Features
