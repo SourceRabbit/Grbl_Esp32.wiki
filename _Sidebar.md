@@ -4,8 +4,8 @@
 * [How to Compile with Arduino IDE](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/How-to-Compile-with-Arduino-IDE)
 * [Choose Machine Type](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Choose-Machine-Type)
 * [Rabbit GRBL Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit-GRBL-Settings)
-* * [Grbl Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings)
-* * [Extended Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings#extended-grbl-settings)
+* * [Grbl Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit-GRBL-Settings#grbl-settings)
+* * [Extended Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit-GRBL-Settings#extended-grbl-settings)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
