@@ -40,6 +40,8 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $131=200.000 | [Y Max travel, mm](#130-131-132--xyz-max-travel-mm)                 |
 | $132=200.000 | [Z Max travel, mm](#130-131-132--xyz-max-travel-mm)                 |
 
+## Extended Grbl settings
+
 
 
 ------
