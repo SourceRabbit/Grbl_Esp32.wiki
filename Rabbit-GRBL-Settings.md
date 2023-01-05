@@ -52,6 +52,11 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $134=200.000 | B Max travel, mm                                                    |
 | $135=200.000 | C Max travel, mm                                                    |
 
+### $0 – Step pulse, microseconds
+
+Stepper drivers are rated for a certain minimum step pulse length. Check the data sheet or just try some numbers. You want the shortest pulses the stepper drivers can reliably recognize. If the pulses are too long, you might run into trouble when running the system at very high feed and pulse rates, because the step pulses can begin to overlap each other. We recommend something around 10 microseconds, which is the default value.
+
+
 ## Extended Grbl settings
 
 
