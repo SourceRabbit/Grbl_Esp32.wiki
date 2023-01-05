@@ -27,21 +27,30 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
-| $100=250.000 | [X steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $101=250.000 | [Y steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $102=250.000 | [Z steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $103=250.000 | [A steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $104=250.000 | [B steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $105=250.000 | [C steps/mm](#100-to-105--xyzabc-stepsmm)                           |
-| $110=500.000 | [X Max rate, mm/min](#110-111-and-112--xyz-max-rate-mmmin)          |
-| $111=500.000 | [Y Max rate, mm/min](#110-111-and-112--xyz-max-rate-mmmin)          |
-| $112=500.000 | [Z Max rate, mm/min](#110-111-and-112--xyz-max-rate-mmmin)          |
-| $120=10.000  | [X Acceleration, mm/sec^2](#120-121-122--xyz-acceleration-mmsec2)   |
-| $121=10.000  | [Y Acceleration, mm/sec^2](#120-121-122--xyz-acceleration-mmsec2)   |
-| $122=10.000  | [Z Acceleration, mm/sec^2](#120-121-122--xyz-acceleration-mmsec2)   |
-| $130=200.000 | [X Max travel, mm](#130-131-132--xyz-max-travel-mm)                 |
-| $131=200.000 | [Y Max travel, mm](#130-131-132--xyz-max-travel-mm)                 |
-| $132=200.000 | [Z Max travel, mm](#130-131-132--xyz-max-travel-mm)                 |
+| $100=250.000 | X steps/mm                                                          |
+| $101=250.000 | Y steps/mm                                                          |
+| $102=250.000 | Z steps/mm                                                          |
+| $103=250.000 | A steps/mm                                                          |
+| $104=250.000 | B steps/mm                                                          |
+| $105=250.000 | C steps/mm                                                          |
+| $110=500.000 | X Max rate, mm/min                                                  |
+| $111=500.000 | Y Max rate, mm/min                                                  |
+| $112=500.000 | Z Max rate, mm/min                                                  |
+| $113=500.000 | A Max rate, mm/min                                                  |
+| $114=500.000 | B Max rate, mm/min                                                  |
+| $115=500.000 | C Max rate, mm/min                                                  |
+| $120=10.000  | X Acceleration, mm/sec^2                                            |
+| $121=10.000  | Y Acceleration, mm/sec^2                                            |
+| $122=10.000  | Z Acceleration, mm/sec^2                                            |
+| $123=10.000  | A Acceleration, mm/sec^2                                            |
+| $124=10.000  | B Acceleration, mm/sec^2                                            |
+| $125=10.000  | C Acceleration, mm/sec^2                                            |
+| $130=200.000 | X Max travel, mm                                                    |
+| $131=200.000 | Y Max travel, mm                                                    |
+| $132=200.000 | Z Max travel, mm                                                    |
+| $133=200.000 | A Max travel, mm                                                    |
+| $134=200.000 | B Max travel, mm                                                    |
+| $135=200.000 | C Max travel, mm                                                    |
 
 ## Extended Grbl settings
 
