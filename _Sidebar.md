@@ -5,6 +5,7 @@
 * [Choose Machine Type](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Choose-Machine-Type)
 * [Rabbit_GRBL Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings)
 * * [Grbl Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings)
+* * [Extended Settings] (https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings#extended-grbl-settings)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
