@@ -45,12 +45,12 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $123=10.000  | [A Acceleration, mm/sec^2](#120-121-122-123-124-and-125--xyzabc-acceleration-mmsec2)|
 | $124=10.000  | [B Acceleration, mm/sec^2](#120-121-122-123-124-and-125--xyzabc-acceleration-mmsec2)|
 | $125=10.000  | [C Acceleration, mm/sec^2](#120-121-122-123-124-and-125--xyzabc-acceleration-mmsec2)|
-| $130=200.000 | X Max travel, mm                                                    |
-| $131=200.000 | Y Max travel, mm                                                    |
-| $132=200.000 | Z Max travel, mm                                                    |
-| $133=200.000 | A Max travel, mm                                                    |
-| $134=200.000 | B Max travel, mm                                                    |
-| $135=200.000 | C Max travel, mm                                                    |
+| $130=200.000 | [X Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $131=200.000 | [Y Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $132=200.000 | [Z Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $133=200.000 | [A Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $134=200.000 | [B Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $135=200.000 | [Z Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 
 ### $0 – Step pulse, microseconds
 
