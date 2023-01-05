@@ -3,6 +3,7 @@
 ### Setup
 * [How to Compile with Arduino IDE](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/How-to-Compile-with-Arduino-IDE)
 * [Choose Machine Type](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Choose-Machine-Type)
+* [Rabbit_GRBL Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit_GRBL-Settings)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
