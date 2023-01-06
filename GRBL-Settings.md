@@ -26,7 +26,7 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
-| $33=5000     | Spindle PWM Frequency                                               |
+| $33=5000     | [Spindle PWM Frequency](#33---spindle-pwm-frequency-extended-setting)|
 | $34=0        | [Spindle PWM Off](#34---spindle-pwm-off--extended-setting)          |
 | $35=0        | [Spindle PWM Min](#35---spindle-pwm-min-extended-setting)           |
 | $36=100      | [Spindle PWM Max](#36---spindle-pwm-max--extended-setting)          |
