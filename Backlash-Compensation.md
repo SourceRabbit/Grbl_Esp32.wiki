@@ -13,9 +13,11 @@ Software backlash compensation is the software way to subtract out the backlash.
 
 Rabbit Grbl features software backlash compensation. Just put the backlash distance, in millimeters, in the parameters of each axis and our controller will compensate backlash on every machine move.
 
-$180 = X Axis Backlash in mm<br>
-$181 = Y Axis Backlash in mm<br>
-$182 = Z Axis Backlash in mm<br>
-$183 = A Axis Backlash in mm<br>
-$184 = B Axis Backlash in mm<br>
-$185 = C Axis Backlash in mm<br>
+```
+$180 = X Axis Backlash in mm
+$181 = Y Axis Backlash in mm
+$182 = Z Axis Backlash in mm
+$183 = A Axis Backlash in mm
+$184 = B Axis Backlash in mm
+$185 = C Axis Backlash in mm
+```
