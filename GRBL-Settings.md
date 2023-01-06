@@ -26,10 +26,10 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
 | $31=0.       | [Min spindle speed, RPM](#31---min-spindle-speed-rpm)               |
 | $32=0        | [Laser mode, boolean](#32---laser-mode-boolean)                     |
-| $33=5000     | [Spindle PWM Frequency](#33---spindle-pwm-frequency-extended-setting)|
-| $34=0        | [Spindle PWM Off](#34---spindle-pwm-off--extended-setting)          |
-| $35=0        | [Spindle PWM Min](#35---spindle-pwm-min-extended-setting)           |
-| $36=100      | [Spindle PWM Max](#36---spindle-pwm-max--extended-setting)          |
+| $33=5000     | [Spindle PWM Frequency](#33---spindle-pwm-frequency)                |
+| $34=0        | [Spindle PWM Off](#34---spindle-pwm-off)                            |
+| $35=0        | [Spindle PWM Min](#35---spindle-pwm-min)                            |
+| $36=100      | [Spindle PWM Max](#36---spindle-pwm-max)                            |
 | $100=250.000 | [X steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $101=250.000 | [Y steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $102=250.000 | [Z steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
@@ -251,25 +251,25 @@ When disabled, Grbl will operate as it always has, stopping motion with every `S
 
 ------
 
-### $33 - Spindle PWM Frequency (extended setting)
+### $33 - Spindle PWM Frequency
 
 This is the frequency of the Spindle/laser PWM. The ESP32 must be restarted for this to take effect.
 
 ------
 
-### $34 - Spindle PWM Off  (extended setting)
+### $34 - Spindle PWM Off
 
 This is the PWM off value as a percentage. This is typically left at the default of 0. It is used on ESC type spindles to keep a pulse going in the off state to keep the ESC happy.
 
 ------
 
-### $35 - Spindle PWM Min (extended setting)
+### $35 - Spindle PWM Min
 
 This is the PWM minimum value as a percentage. This is typically left at the default of 0. Some lasers and spindles will not start until some minimum PWM is reached.
 
 ------
 
-### $36 - Spindle PWM Max  (extended setting)
+### $36 - Spindle PWM Max
 
 This is the PWM maximum value as a percentage. This is typically left at the default of 100.0
 
