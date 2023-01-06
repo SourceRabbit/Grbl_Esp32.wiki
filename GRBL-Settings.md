@@ -251,25 +251,25 @@ When disabled, Grbl will operate as it always has, stopping motion with every `S
 
 ------
 
-### $Spindle/PWM/Frequency or $33 - Spindle PWM Frequency (extended setting)
+### $33 - Spindle PWM Frequency (extended setting)
 
 This is the frequency of the Spindle/laser PWM. The ESP32 must be restarted for this to take effect.
 
 ------
 
-### $Spindle/PWM/Off or $34 - Spindle PWM Off  (extended setting)
+### $34 - Spindle PWM Off  (extended setting)
 
 This is the PWM off value as a percentage. This is typically left at the default of 0. It is used on ESC type spindles to keep a pulse going in the off state to keep the ESC happy.
 
 ------
 
-### $Spindle/PWM/Min or $35 - Spindle PWM Min (extended setting)
+### $35 - Spindle PWM Min (extended setting)
 
 This is the PWM minimum value as a percentage. This is typically left at the default of 0. Some lasers and spindles will not start until some minimum PWM is reached.
 
 ------
 
-### $Spindle/PWM/Max or $36 - Spindle PWM Max  (extended setting)
+### $36 - Spindle PWM Max  (extended setting)
 
 This is the PWM maximum value as a percentage. This is typically left at the default of 100.0
 
