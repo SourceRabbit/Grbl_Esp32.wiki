@@ -1,4 +1,4 @@
-Settings are options that affect the behavior of Rabbit_Grbl. They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles. 
+Settings are options that affect the behavior of Rabbit Grbl. They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles. 
 
 To view the Grbl settings, type `$$` and press enter after connecting to Grbl. Grbl should respond with a list of the current system settings, as shown in the example below. 
 
