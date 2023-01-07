@@ -30,10 +30,10 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $34=0        | [Spindle PWM Off](#34---spindle-pwm-off)                            |
 | $35=0        | [Spindle PWM Min](#35---spindle-pwm-min)                            |
 | $36=100      | [Spindle PWM Max](#36---spindle-pwm-max)                            |
-| $37=0        | [Spindle Spin Up Delay in seconds](#37---spindle-spin-up-delay-in-seconds)|
-| $38=0        | [Spindle Spin Down Delay in seconds](#38---spindle-spin-down-delay-in-seconds)|
-| $60=0        | [Flood Coolant start delay in seconds](#60---flood-coolant-start-delay-in-seconds)|
-| $61=0        | [Mist Coolant start delay in seconds](#61---mist-coolant-start-delay-in-seconds)|
+| $37=0,0      | [Spindle Spin Up Delay in seconds](#37---spindle-spin-up-delay-in-seconds)|
+| $38=0.0      | [Spindle Spin Down Delay in seconds](#38---spindle-spin-down-delay-in-seconds)|
+| $60=0.0      | [Flood Coolant start delay in seconds](#60---flood-coolant-start-delay-in-seconds)|
+| $61=0.0      | [Mist Coolant start delay in seconds](#61---mist-coolant-start-delay-in-seconds)|
 | $100=250.000 | [X steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $101=250.000 | [Y steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $102=250.000 | [Z steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
