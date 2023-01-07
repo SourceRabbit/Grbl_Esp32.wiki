@@ -6,7 +6,6 @@
 
 ### Settings
 * [Grbl Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/GRBL-Settings)
-* [Extended Settings](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Rabbit-GRBL-Settings#extended-grbl-settings)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
