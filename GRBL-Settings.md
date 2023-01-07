@@ -58,12 +58,12 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $133=200.000 | [A Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 | $134=200.000 | [B Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 | $135=200.000 | [C Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
-| $180=0.000 | [X Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
-| $181=0.000 | [Y Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
-| $182=0.000 | [Z Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
-| $183=0.000 | [A Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
-| $184=0.000 | [B Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
-| $185=0.000 | [C Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
+| $180=0.000 | [X Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
+| $181=0.000 | [Y Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
+| $182=0.000 | [Z Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
+| $183=0.000 | [A Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
+| $184=0.000 | [B Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
+| $185=0.000 | [C Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
 
 
 ### $0 – Step pulse, microseconds
@@ -352,9 +352,9 @@ This sets the maximum travel from end to end for each axis in mm. This is only u
 
 ------
 
-### $180, $181, $182, $183, $184 and $185– [X,Y,Z,A,B,C] Backlash, mm
+### $180, $181, $182, $183, $184 and $185– [X,Y,Z,A,B,C] Backlash, mm or degrees
 
-This sets the backlash, sometimes called lash, play, or slop for each axis in mm. You can read more about the Backlash Compensation feature at [https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
+This sets the backlash, sometimes called lash, play, or slop for each axis. If the axis is rotational then the unit of this setting is degrees, otherwise is millimeters. You can read more about the Backlash Compensation feature at [https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation](https://github.com/SourceRabbit/Rabbit_GRBL/wiki/Backlash-Compensation)
 
 ------
 
