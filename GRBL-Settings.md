@@ -57,7 +57,7 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $132=200.000 | [Z Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 | $133=200.000 | [A Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 | $134=200.000 | [B Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
-| $135=200.000 | [Z Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
+| $135=200.000 | [C Max travel, mm](#130-131-132-133-134-and-135-xyzabc-max-travel-mm)|
 | $180=0.000 | [X Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
 | $181=0.000 | [Y Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
 | $182=0.000 | [Z Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm)|
