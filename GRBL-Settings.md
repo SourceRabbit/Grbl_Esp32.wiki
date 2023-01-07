@@ -286,7 +286,7 @@ Max: 10 seconds
 
 ------
 
-### $61 - Mist Coolant start delay in seconds (0 - 10 seconds)
+### $61 - Mist Coolant start delay in seconds
 
 The delay in seconds after the turn on before more gcode will run.<br>
 Min: 0 seconds<br>
