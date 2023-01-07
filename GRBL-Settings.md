@@ -280,6 +280,24 @@ This is the PWM maximum value as a percentage. This is typically left at the def
 
 ------
 
+### $37 - Spindle Spin Up Delay in seconds 
+
+This is the time that will given for the spindle to spin up to maximum RPM. The gcode following the speed change will wait until the spin up has completed.<br>
+Min: 0 seconds<br>
+Max: 30 seconds
+
+------
+
+### $38 - Spindle Spin Down Delay in seconds 
+
+This is the time that will given for the spindle to spin down to minimum RPM. The gcode following the speed change will wait until the spin down has completed.<br>
+Min: 0 seconds<br>
+Max: 30 seconds
+
+------
+
+  
+
 ### $60 - Flood Coolant start delay in seconds 
 
 The delay in seconds after the turn on before more gcode will run.<br>
