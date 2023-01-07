@@ -11,7 +11,7 @@ Most CNC manufacturers world wide use ballscrews on their CNC machines and they 
 ## What is Software Backlash Compensation ?
 Software backlash compensation is the software way to subtract out the backlash. The control software knows which side of the travel the backlash is at all times and adds a small movement to fill the backlash “lost motion” when an axis is changing direction.
 
-Rabbit Grbl features software backlash compensation. Just put the backlash distance, in millimeters, in the parameters of each axis and our controller will compensate backlash on every machine move.
+Rabbit Grbl features software backlash compensation. Just put the backlash distance in the parameters of each axis and our controller will compensate backlash on every machine move. If the axis is rotational then the unit of this setting is degrees, otherwise is millimeters. 
 
 ```
 $180 = X Axis Backlash in mm or degrees
