@@ -30,6 +30,8 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $34=0        | [Spindle PWM Off](#34---spindle-pwm-off)                            |
 | $35=0        | [Spindle PWM Min](#35---spindle-pwm-min)                            |
 | $36=100      | [Spindle PWM Max](#36---spindle-pwm-max)                            |
+| $60=0        | Flood Coolant start delay in seconds                                |
+| $61=0        | Mist Coolant start delay in seconds                                 |
 | $100=250.000 | [X steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $101=250.000 | [Y steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $102=250.000 | [Z steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
@@ -255,6 +257,7 @@ When disabled, Grbl will operate as it always has, stopping motion with every `S
 
 This is the frequency of the Spindle/laser PWM. The ESP32 must be restarted for this to take effect.
 
+
 ------
 
 ### $34 - Spindle PWM Off
@@ -272,6 +275,22 @@ This is the PWM minimum value as a percentage. This is typically left at the def
 ### $36 - Spindle PWM Max
 
 This is the PWM maximum value as a percentage. This is typically left at the default of 100.0
+
+------
+
+### $60 - Flood Coolant start delay in seconds 
+
+The delay in seconds after the turn on before more gcode will run.<br>
+Min: 0 seconds<br>
+Max: 10 seconds
+
+------
+
+### $61 - Mist Coolant start delay in seconds (0 - 10 seconds)
+
+The delay in seconds after the turn on before more gcode will run.<br>
+Min: 0 seconds<br>
+Max: 10 seconds
 
 ------
 
