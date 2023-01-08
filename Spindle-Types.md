@@ -22,15 +22,19 @@ There are many settings for spindles. See below what settings are used for each 
 
 #### SpindleType::NONE 
 
-If your machine does not require a spindle, like a pen plotter,  choose this type. `#define SPINDLE_TYPE SpindleType::NONE` It will not use any I/O. It will default to this type if no I/O is defined.
+If your machine does not require a spindle, like a CNC microscope, choose this type.  It will not use any I/O. It will default to this type if no I/O is defined.
+```C++
+#define SPINDLE_TYPE SpindleType::NONE
+```
+
 
 #### SpindleType::PWM
 
 ```C++
 #define SPINDLE_TYPE            SpindleType::PWM  // Required
-#define SPINDLE_OUTPUT_PIN      GPIO_NUM_21       // Required. This is the pin connected to the PWM input on the speed controller.
-#define SPINDLE_ENABLE_PIN      GPIO_NUM_2        // Optional. If you want a spindle enable signal.
-#define SPINDLE_DIRECTION_PIN   GPIO_NUM_22       // Optional. If you want a spindle direction signal.
+#define SPINDLE_OUTPUT_PIN      GPIO_NUM_XX       // Required. This is the pin connected to the PWM input on the speed controller.
+#define SPINDLE_ENABLE_PIN      GPIO_NUM_XX       // Optional. If you want a spindle enable signal.
+#define SPINDLE_DIRECTION_PIN   GPIO_NUM_XX       // Optional. If you want a spindle direction signal.
 #define DEFAULT_SPINDLE_FREQ 	1000              // Optional. If you want a to set the maximum frequency of the Spindle PWM (Default is 5000hz).
 
 ```
@@ -38,42 +42,30 @@ If your machine does not require a spindle, like a pen plotter,  choose this typ
 
 #### SpindleType::RELAY
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_relay.png)
-
-If you are using a relay to turn on your spindle, you only want an on/off signal. an accidental PWM signal could destroy the relay. The ESP32 does not have enough current to directly drive a relay. You should use a driver circuit for that. Here are the settings you need in your machine definition file.
-
-* Required `#define SPINDLE_TYPE SpindleType::RELAY`
-* Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the relay circuit.
-* Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
-* Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
-
-Because it is an on/off signal most of the $$ spindle settings will be ignored.
+```C++
+#define SPINDLE_TYPE            SpindleType::RELAY // Required
+#define SPINDLE_OUTPUT_PIN      GPIO_NUM_XX        // Required. This is the pin connected to the relay circuit.
+#define SPINDLE_ENABLE_PIN      GPIO_NUM_XX        // Optional. If you want a spindle enable signal.
+#define SPINDLE_DIRECTION_PIN   GPIO_NUM_XX        // Optional. If you want a spindle direction signal.
+```
 
 #### SpindleType::LASER
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_laser.png)
-
 A laser is basically a PWM spindle with a few extra features. You want it to turn off when the machine is doing a rapid move or is paused. It can also do a speed compensation feature. If you are engraving you want the laser to proportionally reduce the power when it is accelerating or decelerating. Use the M4 command, normally used for counter clockwise rotation, to enable this feature.
 
-* Optional `#define SPINDLE_TYPE SpindleType::LASER`
-* Required `#define LASER_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number. 
-* Optional `#define LASER_ENABLE_PIN GPIO_NUM_nn` If you want an enable signal.
-* Most PWM Settings also apply
-* **$GCode/LaserMode** Set $GCode/LaserMode=1 for [laser mode](https://github.com/bdring/Grbl_Esp32/wiki/Laser-Mode)
-* **$Laser/FullPower=nnnn**. This sets the full power number used for the PWM. $Laser/FullPower=100 means your power range is 0-100.  
+```C++
+#define SPINDLE_TYPE            SpindleType::LASER // Required
+#define LASER_OUTPUT_PIN        GPIO_NUM_XX        // Required. This is the pin connected to the PWM input of the laser power controller.
+#define LASER_ENABLE_PIN        GPIO_NUM_XX        // Optional. If you want an enable signal.
+```
 
 #### SpindleType::BESC
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/besc_spindle.jpg)
-[Photo Credit](http://www.mycncuk.com/threads/3793-Diy-Brushless-Spindle)
-
 This is a RC type brushless DC speed controller. It uses a special PWM signal to control the speed of a motor. The motors are very strong, and low cost. The actual speed might not be very accurate though.
-
-[See this page for more details](https://github.com/bdring/Grbl_Esp32/wiki/BESC-Spindle-Feature)
 
 Example machine definition 
 
 ```C++
 #define SPINDLE_TYPE            SpindleType::BESC
-#define SPINDLE_OUTPUT_PIN      GPIO_NUM_26
+#define SPINDLE_OUTPUT_PIN      GPIO_NUM_XX
 ```
