@@ -9,7 +9,7 @@ Spindles are defined in your machine definition file with the `#define SPINDLE_T
 If you don't define anything, it will default to a None spindle.<br>
 
 Spindle types supported by Rabbit Grbl:<br>
-```
+```C++
 #define SPINDLE_TYPE     SpindleType::NONE 
 #define SPINDLE_TYPE     SpindleType::PWM
 #define SPINDLE_TYPE     SpindleType::RELAY
@@ -26,20 +26,15 @@ If your machine does not require a spindle, like a pen plotter,  choose this typ
 
 #### SpindleType::PWM
 
-![](http://www.buildlog.net/blog/wp-content/uploads/2020/04/spindle_pwm.png)
+```C++
+#define SPINDLE_TYPE            SpindleType::PWM  // Required
+#define SPINDLE_OUTPUT_PIN      GPIO_NUM_21       // Required. This is the pin connected to the PWM input on the speed controller.
+#define SPINDLE_ENABLE_PIN      GPIO_NUM_2        // Optional. If you want a spindle enable signal.
+#define SPINDLE_DIRECTION_PIN   GPIO_NUM_22       // Optional. If you want a spindle direction signal.
+#define DEFAULT_SPINDLE_FREQ 	1000              // Optional. If you want a to set the maximum frequency of the Spindle PWM (Default is 5000hz).
 
-Many speed control circuits for spindles use a PWM signal to set the speed. Here are the things you need in your machine definition file.
+```
 
-* Required `#define SPINDLE_TYPE SpindleType::PWM` 
-* Required `#define SPINDLE_OUTPUT_PIN GPIO_NUM_nn` where nn is the pin number.  This is the pin connected to the PWM input on the speed controller.
-* Optional `#define SPINDLE _ENABLE_PIN GPIO_NUM_nn` If you want a spindle enable signal.
-* Optional `#define SPINDLE_DIRECTION_PIN GPIO_NUM_nn` if you want a direction signal.
-* **$GCode/MaxS** Maximum spindle speed. This value is used to match a PWM duty to the RPM you want. If you set this to 1000 and send S500, it will set the duty to 50%. If you send S1500, it will change clip your value to 1000.
-* **$GCode/MinS** This is the the minimum RPM. If your spindle does not work well below 200 RPM, set $31=200. If you send an S value below 200, it will set the speed to 200.
-* **$Spindle/PWM/Frequency** Spindle PWM Freq. This sets the frequency of the PWM signal.
-* **$Spindle/PWM/Off** Spindle PWM Off Value. Typically set to 0. The PWM values are set in percentage of duty cycle. 
-* **$Spindle/PWM/Min** Spindle PWM Min Value  Typically set to 0.
-* **$Spindle/PWM/Max** Spindle PWM Max Value. Typically set to 100.
 
 #### SpindleType::RELAY
 
