@@ -300,8 +300,20 @@ Max: 30 seconds
 ### $50 to $55 - Axis homing order of the 1st homing sequence step, mask 
 
 This Setting tells Grbl the order of axes to home and how many to home in each cycle. 
-Example: $50=Z to home Z on the first cycle and $51=XY to home X and Y on the second cycle.
-  
+Example: $50=00000100  to home Z on the first cycle and $51=00000011 to home X and Y on the second cycle.
+
+| Setting Value | Mask |X Axis | Y Axis| Z Axis |
+|:-------------:|:----:|:-------:|:--------:|:--------:|
+| 0 | 00000000 |N | N | N |
+| 1 | 00000001 |Y | N | N |
+| 2 | 00000010 |N | Y | N |
+| 3 | 00000011 |Y | Y | N |
+| 4 | 00000100 |N | N | Y |
+| 5 | 00000101 |Y | N | Y |
+| 6 | 00000110 |N | Y | Y |
+| 7 | 00000111 |Y | Y | Y |
+
+------
 
 ### $60 - Flood Coolant start delay in seconds 
 
