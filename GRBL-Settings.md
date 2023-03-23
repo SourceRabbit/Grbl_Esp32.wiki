@@ -305,7 +305,7 @@ Max: 30 seconds
 
 ### $50, $51, $52, $53, $54 and $55 - Axis homing order, mask 
 
-This Setting tells Grbl the order of axes to home and how many to home in each cycle. 
+This Setting tells Grbl the order of axes to home and how many to home in each cycle.<br> 
 Example: $50=00000100  to home Z on the first cycle and $51=00000011 to home X and Y on the second cycle.
 
 | Setting Value | Mask |X Axis | Y Axis| Z Axis |
