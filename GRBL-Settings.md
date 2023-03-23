@@ -32,7 +32,12 @@ To view the Grbl settings, type `$$` and press enter after connecting to Grbl. G
 | $36=100      | [Spindle PWM Max](#36---spindle-pwm-max)                            |
 | $37=0.0      | [Spindle Spin Up Delay in seconds](#37---spindle-spin-up-delay-in-seconds)|
 | $38=0.0      | [Spindle Spin Down Delay in seconds](#38---spindle-spin-down-delay-in-seconds)|
-| $50 = 0      | [Axis Homing Order](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $50=0        | [Axis homing order of the 1st homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $51=0        | [Axis homing order of the 2nd homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $52=0        | [Axis homing order of the 3rd homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $53=0        | [Axis homing order of the 4th homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $54=0        | [Axis homing order of the 5th homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
+| $55=0        | [Axis homing order of the 6th homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
 | $60=0.0      | [Flood Coolant start delay in seconds](#60---flood-coolant-start-delay-in-seconds)|
 | $61=0.0      | [Mist Coolant start delay in seconds](#61---mist-coolant-start-delay-in-seconds)|
 | $100=250.000 | [X steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
