@@ -6,6 +6,7 @@
 
 ### Settings
 * [Grbl Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-Settings)
+* [Spindle Types] (https://github.com/SourceRabbit/RabbitGRBL/wiki/Spindle-Types)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
