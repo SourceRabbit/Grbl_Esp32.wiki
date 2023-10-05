@@ -7,7 +7,7 @@ If you do not have the Arduino IDE installed on your computer visit [https://www
 
 ## Step 1 - Install espressif/arduino-esp32
 
-Copy the contents of the [Arduino/Packages/esp32](https://github.com/SourceRabbit/RabbitGRBL/tree/main/Arduino/Packages) directory inside C:\Users\Username\AppData\Local\Arduino15\packages\esp32
+Copy the contents of the [Arduino/Packages/esp332](https://github.com/SourceRabbit/RabbitGRBL/tree/main/Arduino/Packages) directory inside C:\Users\Username\AppData\Local\Arduino15\packages\esp32
 
 ## Step 2 - Compile with Arduino IDE
 
