@@ -6,7 +6,7 @@ Rabbit Grbl can help with this because any axis can use 2 motors.
 
 #### Axis Cloning Step & Direction Pins Configuration
 
-You need to define a separate step and Direction pin for each motor.<br>
+You need to define a separate step and Direction pin for each motor, in you machine configuration file.<br>
 Use the axis letter for one of the motors and the axis letter plus a 2 for the other one.
 
 **Example:**
