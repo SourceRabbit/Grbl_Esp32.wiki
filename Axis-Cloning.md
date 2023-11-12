@@ -2,7 +2,7 @@
 
 Many hobby gantry type CNC machines use 2 motors on Y axis. This prevent the bridge, that holds X and Z axes from driving from one side.
 
-Rabbit GRBL can help with this because any axis can use 2 motors 
+Rabbit Grbl can help with this because any axis can use 2 motors.
 
 #### Step and Direction Pins Configuration
 
