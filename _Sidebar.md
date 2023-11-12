@@ -10,6 +10,7 @@
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
+* [Axis Cloning](https://github.com/SourceRabbit/RabbitGRBL/wiki/Axis-Cloning)
 
 ### User Commands
 * [User I/O Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#user-io-commands)
