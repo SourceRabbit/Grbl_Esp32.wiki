@@ -4,9 +4,10 @@ Many hobby gantry type CNC machines use 2 motors on Y axis. This prevent the bri
 
 Rabbit Grbl can help with this because any axis can use 2 motors.
 
-#### Step and Direction Pins Configuration
+#### Axis Cloning Step & Direction Pins Configuration
 
-You need to define a separate step and Direction pin for each motor. Use the axis letter for one of the motors and the axis letter plus a 2 for the other one.
+You need to define a separate step and Direction pin for each motor.<br>
+Use the axis letter for one of the motors and the axis letter plus a 2 for the other one.
 
 **Example:**
 
