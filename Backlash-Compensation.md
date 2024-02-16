@@ -23,5 +23,6 @@ $185 = C Axis Backlash in mm or degrees
 ```
 ## Results 
 
-The following image shows the benefits of the backlash compensation feature.<br>
+The following image shows the benefits of the backlash compensation feature.
+
 <img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Backlash%20Compensation/Backlash-Compensation-ZX7045.png" alt="Backlash Compensation">
