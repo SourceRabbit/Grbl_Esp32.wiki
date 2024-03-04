@@ -97,8 +97,8 @@ This invert mask setting is a value which stores the axes to invert as bit flags
 | 0 | 00000000 |N | N | N |
 | 1 | 00000001 |Y | N | N |
 | 2 | 00000010 |N | Y | N |
-| 3 | 00000011 |Y | Y | N |
-| 4 | 00000100 |N | N | Y |
+| 3 | 00000100 |N | N | Y |
+| 4 | 00000011 |Y | Y | N |
 | 5 | 00000101 |Y | N | Y |
 | 6 | 00000110 |N | Y | Y |
 | 7 | 00000111 |Y | Y | Y |
