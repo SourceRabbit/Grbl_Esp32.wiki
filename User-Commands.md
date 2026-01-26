@@ -24,7 +24,7 @@ M62 P0
 M63 P0
 ```
 
-#### M67 - M68 Digital Output Control 
+#### M67 - M68 Analog Output Control 
 
 * M67 Synchronized Set Analog Value
 * M68 Immediate Set Analog Value
