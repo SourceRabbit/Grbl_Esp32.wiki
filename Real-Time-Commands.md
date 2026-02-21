@@ -1,5 +1,3 @@
-# Real-Time Commands – RabbitGRBL Reference
-
 Real-Time Commands in RabbitGRBL are immediate firmware-level commands that:
 
 - Are not buffered  
