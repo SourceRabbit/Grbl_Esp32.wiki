@@ -42,19 +42,18 @@ Idle|MPos:12.000,12.000,-22.000,0.000|FS:0,0|Pn:XYZA|WCO:12.000,12.000,-22.000,0
 
 #### About WCO
 
-- `WCO` is **not sent in every status report**
-- It is transmitted periodically
+- `WCO` is **not included in every status report**
+- It is transmitted periodically by the controller
 - Used to reconstruct work position externally  
 
 Relationship:
 
-```
+```text
 WPos = MPos - WCO
 ```
 
 RabbitGRBL always reports `MPos` deterministically.  
-`WCO` is reported occasionally.
-
+`WCO` is reported periodically when available.
 
 #### Example Pin States
 
@@ -68,31 +67,10 @@ RabbitGRBL always reports `MPos` deterministically.
 
 ---
 
-### ! — Feed Hold
-
-**Description:**  
-Pauses motion using controlled deceleration.
-
-**Command Sent:**
-
-```text
-!
-```
-
-#### Reply (Status After Hold):
-```text
-Hold|MPos:16.000,12.000,-22.000,0.000|FS:0,12000|Pn:
-```
-
-Machine state changes to `Hold`.  
-Spindle may remain active.
-
----
-
 ### ~ — Cycle Start / Resume
 
 **Description:**  
-Starts or resumes motion.
+It releases the machine from Feed Hold (triggered by !) and continues the G-code execution safely from the point where it stopped.
 
 **Command Sent:**
 
@@ -100,12 +78,23 @@ Starts or resumes motion.
 ~
 ```
 
-#### Reply (Status After Resume):
-```text
-Run|MPos:16.010,12.000,-22.000,0.000|FS:500,12000|Pn:
-```
-
 Machine state changes to `Run`.
+
+---
+
+### ! — Feed Hold
+
+**Description:**  
+Places Rabbit GRBL into a suspend or HOLD state. If in motion, the machine will decelerate to a stop and then be suspended.
+This command executes when Rabbit GRBL is in an IDLE, RUN, or JOG state. It is otherwise ignored.
+If jogging, a feed hold will cancel the jog motion and flush all remaining jog motions in the planner buffer. 
+
+
+**Command Sent:**
+
+```text
+!
+```
 
 ---
 
@@ -113,17 +102,12 @@ Machine state changes to `Run`.
 
 **Character Sent:** ASCII 0x18
 
-#### Reply:
-```text
-Grbl 1.1h ['$' for help]
-```
-
 **Behavior:**
 
 - Stops motion immediately  
 - Clears planner buffer  
 - Resets modal state  
-- Homing may be required  
+- Machine position becomes undefined (homing required if enabled)  
 
 ---
 
@@ -177,43 +161,6 @@ Spindle speed adjusted in real time.
 
 ---
 
-### Alarm Example
-
-Automatic firmware response when fault occurs:
-
-```text
-ALARM:1
-```
-
-Machine enters:
-
-```text
-Alarm|MPos:0.000,0.000,0.000,0.000|FS:0,0|Pn:
-```
-
-Reset required before motion.
-
----
-
-### Error Example
-
-```text
-error:20
-```
-
-Indicates invalid or unsupported G-code.
-
----
-
-### OK Response
-
-```text
-ok
-```
-
-Indicates successful G-code parsing and buffering.
-
----
 
 ## Safety Note
 
@@ -221,6 +168,3 @@ Indicates successful G-code parsing and buffering.
 - `Ctrl+X` does NOT remove electrical power  
 - Real-Time Commands affect firmware state only  
 - Hardware E-STOP must physically cut power  
-
-RabbitGRBL always reports **MPos** deterministically  
-and may periodically include **WCO**.
