@@ -11,7 +11,7 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 
 ---
 
-# 📋 Summary of `$` Commands
+# Summary of `$` Commands
 
 | Command | Description |
 |---------|-------------|
