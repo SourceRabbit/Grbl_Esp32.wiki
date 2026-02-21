@@ -240,5 +240,3 @@ Requires compile-time option `ENABLE_M7`.
 - `$G` report will display updated coolant state
 
 ---
-
-# End of Real-Time Commands Reference
