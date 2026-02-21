@@ -1,4 +1,4 @@
-# About Rabbit GRBL
+## About Rabbit GRBL
 
 Rabbit GRBL is a modern, extended implementation of the original GRBL firmware, designed to run natively on the **ESP32** platform.  
 It is **100% compatible with standard GRBL**, meaning all GRBL senders, G-code workflows, macros, and automation tools function exactly as expected without any modifications.
