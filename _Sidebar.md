@@ -10,12 +10,7 @@
 
 ### Commands
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
-** [Motion Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#motion-commands)
-** [Plane Selection](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#plane-selection)
-** [Units](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#units)
-** [Position Modes](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#positioning-modes)
-** [Stored Position Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#positioning-modes)
-** [Coordinate System Command](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands#coordinate-system-command)
+
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
