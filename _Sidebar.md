@@ -10,7 +10,7 @@
 
 ### Commands
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
-
+* [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
