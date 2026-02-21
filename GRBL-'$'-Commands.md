@@ -15,8 +15,8 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 
 | Command | Description |
 |---------|-------------|
-| `$$` | View all Rabbit Grbl settings |
-| `$x=val` | Change a Rabbit Grbl setting |
+| `$$` | View all Rabbit GRBL settings |
+| `$x=val` | Change a Rabbit GRBL setting |
 | `$#` | View G-code parameters (offsets, probe data) |
 | `$G` | View G-code parser modal state |
 | `$I` | View build info string |
@@ -28,14 +28,14 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | `$J=line` | Execute jog command |
 | `$RST=$` | Restore settings to defaults |
 | `$RST=#` | Clear work coordinate offsets |
-| `$RST=*` | Factory reset Rabbit Grbl EEPROM |
+| `$RST=*` | Factory reset Rabbit GRBL EEPROM |
 | `$SLP` | Enter sleep mode |
 
 ---
 
 # Detailed Command Descriptions
 
-## `$$` — View Rabbit Grbl Settings
+## `$$` — View Rabbit GRBL Settings
 Prints all configuration settings (steps/mm, max rate, acceleration, limits, etc.).  
 Values are stored in EEPROM and persist across power cycles.
 
@@ -156,7 +156,7 @@ Notes:
 
 ---
 
-## `$RST=$` — Restore Rabbit Grbl Settings
+## `$RST=$` — Restore Rabbit GRBL Settings
 Resets all `$$` settings to their compiled defaults.
 
 ## `$RST=#` — Clear Offsets
@@ -169,7 +169,7 @@ Clears all settings, offsets, startup lines, and the build info string.
 
 ## `$SLP` — Sleep Mode
 De-energizes stepper motors, spindle, and coolant.  
-Rabbit Grbl will enter ALARM state when woken via reset or power cycle.
+Rabbit GRBL will enter ALARM state when woken via reset or power cycle.
 
 ---
 
