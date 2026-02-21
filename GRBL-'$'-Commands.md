@@ -177,4 +177,4 @@ Rabbit Grbl will enter ALARM state when woken via reset or power cycle.
 
 - `$` commands are *configuration* or *state* commands — not motion commands.
 - Real-time commands (`~`, `!`, `?`, `Ctrl+X`) are completely separate from `$` commands.
-- Startup blocks do not execute if Rabbit Grbl powers up in ALARM state.
+- Startup blocks do not execute if Rabbit GRBL powers up in ALARM state.
