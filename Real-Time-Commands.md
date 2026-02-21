@@ -54,19 +54,34 @@ Immediately halts and safely resets RabbitGRBL without requiring a power cycle.
 
 ## `?` — Status Report Query
 
-Requests an immediate status report.
+Requests an immediate status report from RabbitGRBL.
+
+Reply Example: ```<Idle|MPos:0.000,0.000,0.000,0.000|FS:0,0|Pn:XYZABCP|WCO:0.000,0.000,0.000,0.000>```
 
 **Output typically includes:**
 
 - Machine state (`Idle`, `Run`, `Hold`, `Alarm`, etc.)
-- `MPos:` Machine coordinates
+- `MPos:` Machine coordinates  
 - `FS:` Feed rate and spindle RPM
 - `Pn:` Active input pins
-- Optional `WCO:` Work offset  
-  (allows external reconstruction: **WPos = MPos - WCO**)
+- Optional `WCO:` Work Coordinate Offset  
 
-**Restrictions:**  
-Ignored only during a homing cycle or a critical limit alarm.
+### What is WCO?
+
+`WCO` (Work Coordinate Offset) is the offset applied by the active work coordinate system (G54–G59).  
+It represents the difference between **machine coordinates** and **work coordinates**.
+
+RabbitGRBL sends:
+
+- `MPos` **in every** status report (deterministic)
+- `WCO` **periodically** (not in every report)
+
+To calculate work position:
+```text
+WPos = MPos - WCO
+```
+
+### Example Replies
 
 ---
 
