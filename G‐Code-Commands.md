@@ -262,5 +262,3 @@ M3 S12000
   - `ALARM:5`
 - G28 is not a homing command (`$H` performs homing).
 - GRBL executes commands deterministically and does not reinterpret G-code.
-
-RabbitGRBL follows GRBL behavior strictly.
