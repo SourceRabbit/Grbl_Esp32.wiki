@@ -10,6 +10,7 @@
 
 ### Commands
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
+* [GRBL '$' Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-'$'-Commands)
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 
 ### Advanced Features
