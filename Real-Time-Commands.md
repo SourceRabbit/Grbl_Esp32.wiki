@@ -1,16 +1,32 @@
 Real-time commands are **single control characters** that may be sent to RabbitGRBL to perform actions immediately, independent of the normal G-code stream.  
 They can be issued **at any time**, and RabbitGRBL will react within **milliseconds**.
 
-Typical actions include:
+## Real-Time Commands Overview Table
 
-- Soft reset  
-- Feed hold  
-- Cycle start / resume  
-- Status report query  
-- Feed / rapid / spindle overrides  
-- Safety door handling  
-- Coolant toggles  
-- Jog cancel
+| Command | ASCII / Hex | Description |
+|--------|--------------|-------------|
+| `Ctrl+X` | `0x18` | Soft Reset |
+| `?` | `0x3F` | Status Report Query |
+| `~` | `0x7E` | Cycle Start / Resume |
+| `!` | `0x21` | Feed Hold |
+| `0x84` | Extended ASCII | Safety Door |
+| `0x85` | Extended ASCII | Jog Cancel |
+| `0x90` | Feed Override | Set Feed = 100% |
+| `0x91` | Feed Override | Feed +10% |
+| `0x92` | Feed Override | Feed −10% |
+| `0x93` | Feed Override | Feed +1% |
+| `0x94` | Feed Override | Feed −1% |
+| `0x95` | Rapid Override | Rapid 100% |
+| `0x96` | Rapid Override | Rapid 50% |
+| `0x97` | Rapid Override | Rapid 25% |
+| `0x99` | Spindle Override | Spindle 100% |
+| `0x9A` | Spindle Override | Spindle +10% |
+| `0x9B` | Spindle Override | Spindle −10% |
+| `0x9C` | Spindle Override | Spindle +1% |
+| `0x9D` | Spindle Override | Spindle −1% |
+| `0x9E` | Spindle Control | Toggle Spindle Stop |
+| `0xA0` | Coolant Control | Toggle Flood Coolant |
+| `0xA1` | Coolant Control | Toggle Mist Coolant |
 
 ---
 
