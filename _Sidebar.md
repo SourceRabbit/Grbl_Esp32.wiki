@@ -5,7 +5,7 @@
 * [Choose Machine Type](https://github.com/SourceRabbit/RabbitGRBL/wiki/Choose-Machine-Type)
 
 ### Settings
-* [Rabbit GRBL Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-Settings)
+* [Rabbit GRBL Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/Rabbit-GRBL-Settings)
 * [Spindle Types](https://github.com/SourceRabbit/RabbitGRBL/wiki/Spindle-Types)
 
 ### Advanced Features
