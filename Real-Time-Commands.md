@@ -56,7 +56,11 @@ Immediately halts and safely resets RabbitGRBL without requiring a power cycle.
 
 Requests an immediate status report from RabbitGRBL.
 
-Reply Example: ```<Idle|MPos:0.000,0.000,0.000,0.000|FS:0,0|Pn:XYZABCP|WCO:0.000,0.000,0.000,0.000>```
+**Reply Example:**
+
+```text
+<Idle|MPos:0.000,0.000,0.000,0.000|FS:0,0|Pn:XYZABCP|WCO:0.000,0.000,0.000,0.000>
+```
 
 **Output typically includes:**
 
@@ -64,7 +68,7 @@ Reply Example: ```<Idle|MPos:0.000,0.000,0.000,0.000|FS:0,0|Pn:XYZABCP|WCO:0.000
 - `MPos:` Machine coordinates  
 - `FS:` Feed rate and spindle RPM
 - `Pn:` Active input pins
-- Optional `WCO:` Work Coordinate Offset  
+- `WCO:` Work Coordinate Offset* (WCO is sent periodically)*
 
 ### What is WCO?
 
@@ -80,8 +84,6 @@ To calculate work position:
 ```text
 WPos = MPos - WCO
 ```
-
-### Example Replies
 
 ---
 
@@ -168,7 +170,7 @@ Cancels the jog mode immediately.
 
 Modify the programmed **feed rate** in real-time.
 
-- Affects only **feed motions** (G1)
+- Affects only **feed motions** (G1, G2, G3)
 - Does **not** affect rapid moves or jogs
 - Typical allowed range: **10% — 200%**
 - Ignored if the override value does not change
