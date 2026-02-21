@@ -1,74 +1,64 @@
 G-Code commands define how a CNC machine moves and behaves.  
-RabbitGRBL follows the standard GRBL G-Code specification and executes commands deterministically.
+RabbitGRBL follows the standard GRBL specification and executes commands deterministically.
 
-This page covers commonly used motion and positioning commands.
+GRBL is a **modal controller**, meaning many commands remain active until replaced by another command in the same modal group.
 
 ---
 
-# Motion Commands
+# Modal Groups Overview
+
+Only one command from each modal group can be active at a time.
+
+| Modal Group | Member Words |
+|-------------|--------------|
+| Motion Mode | G0, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80 |
+| Coordinate System Select | G54, G55, G56, G57, G58, G59 |
+| Plane Select | G17, G18, G19 |
+| Distance Mode | G90, G91 |
+| Arc IJK Distance Mode | G91.1 |
+| Feed Rate Mode | G93, G94 |
+| Units Mode | G20, G21 |
+| Cutter Radius Compensation | G40 |
+| Tool Length Offset | G43.1, G49 |
+| Program Mode | M0, M1, M2, M30 |
+| Spindle State | M3, M4, M5 |
+| Coolant State | M7, M8, M9 |
+
+---
+
+# Motion Mode
 
 ## G0 — Rapid Positioning
 
-**Description:**  
-Rapid positioning move without cutting.
-
-**Behavior:**  
-Moves the tool to the specified coordinates at the machine's maximum rapid speed.
-
-**Example:**
+Moves at maximum machine rapid speed.
 
 ```gcode
 G0 X100 Y50
 ```
 
-**Parameter Explanation:**
-
-- `G0` → Rapid positioning command  
-- `X100` → Target position on X-axis (100 units)  
-- `Y50` → Target position on Y-axis (50 units)  
-
-Moves the tool to X100 Y50 without applying feed rate.
+- `G0` → Rapid motion  
+- `X100 Y50` → Target coordinates  
 
 ---
 
-## G1 — Linear Interpolation (Feed Move)
+## G1 — Linear Interpolation
 
-**Description:**  
-Linear move with controlled feed rate.
-
-**Behavior:**  
-Moves in a straight line using the programmed feed rate (F).
-
-**Example:**
+Controlled feed motion.
 
 ```gcode
 G1 X50 Y25 F300
 ```
 
-**Parameter Explanation:**
-
-- `G1` → Linear interpolation (cutting move)  
-- `X50` → Target X position  
-- `Y25` → Target Y position  
-- `F300` → Feed rate (300 units per minute)  
+- `G1` → Linear motion  
+- `X50 Y25` → Target position  
+- `F300` → Feed rate  
 
 ---
 
-## G2 — Clockwise Arc
+## G2 / G3 — Circular Interpolation
 
-**Description:**  
-Clockwise circular interpolation.
-
-**Important (GRBL behavior):**
-
-- `I` and `J` are **always relative offsets from the start point**
-- Arc calculation depends on:
-  - Current position (start point)
-  - End point (X/Y)
-  - Center offsets (I/J)
-  - Active plane (G17/G18/G19)
-
-**Example (fully defined):**
+- `G2` → Clockwise arc  
+- `G3` → Counter-clockwise arc  
 
 ```gcode
 G17
@@ -77,64 +67,81 @@ G0 X40 Y50
 G2 X50 Y50 I5 J0
 ```
 
-**Parameter Explanation:**
-
-- `G17` → Select XY plane  
-- `G90` → Absolute positioning mode  
-- `G0 X40 Y50` → Move to arc start point  
-- `G2` → Clockwise arc  
-- `X50 Y50` → Arc end point  
-- `I5` → X offset from start point to arc center  
-- `J0` → Y offset from start point to arc center  
+- `G17` → XY plane  
+- `I5 J0` → Arc center offsets (always relative in GRBL)  
 
 ---
 
-## G3 — Counter-Clockwise Arc
+## G38.x — Probing Cycles
 
-**Description:**  
-Counter-clockwise circular interpolation.
-
-**Example:**
+### G38.2 — Probe Toward (Error on Fail)
 
 ```gcode
-G17
-G90
-G0 X40 Y50
-G3 X50 Y50 I5 J0
+G38.2 Z-20 F100
 ```
 
-**Parameter Explanation:**
-
-- `G3` → Counter-clockwise arc  
-- `X50 Y50` → Arc end point  
-- `I5` → X offset to center  
-- `J0` → Y offset to center  
+Generates alarm if no contact occurs.
 
 ---
 
-## G4 — Dwell
-
-**Description:**  
-Pauses execution for a specified time.
-
-**Example:**
+### G38.3 — Probe Toward (No Error)
 
 ```gcode
-G4 P2
+G38.3 Z-20 F100
 ```
 
-**Parameter Explanation:**
-
-- `G4` → Dwell command  
-- `P2` → Pause duration (2 seconds in GRBL)  
+Stops at target if no contact, no alarm.
 
 ---
 
-# Plane Selection
+### G38.4 — Probe Away (Error on Fail)
 
-## G17 / G18 / G19
+```gcode
+G38.4 Z10 F100
+```
 
-Selects the active machining plane:
+Fails if probe does not release.
+
+---
+
+### G38.5 — Probe Away (No Error)
+
+```gcode
+G38.5 Z10 F100
+```
+
+Stops at target without alarm.
+
+---
+
+## G80 — Cancel Motion Mode
+
+Cancels current motion mode (primarily cancels probing cycle state).
+
+---
+
+# Coordinate System Select
+
+Selects active work coordinate system.
+
+| Command | Description |
+|----------|------------|
+| G54 | Work Coordinate 1 |
+| G55 | Work Coordinate 2 |
+| G56 | Work Coordinate 3 |
+| G57 | Work Coordinate 4 |
+| G58 | Work Coordinate 5 |
+| G59 | Work Coordinate 6 |
+
+Example:
+
+```gcode
+G54
+```
+
+---
+
+# Plane Select
 
 | Command | Plane |
 |----------|--------|
@@ -142,116 +149,118 @@ Selects the active machining plane:
 | G18 | ZX plane |
 | G19 | YZ plane |
 
-**Example:**
+---
 
-```gcode
-G17
-```
+# Distance Mode
 
-- `G17` → Select XY plane for arc calculations  
+| Command | Mode |
+|----------|------|
+| G90 | Absolute positioning |
+| G91 | Relative positioning |
 
 ---
 
-# Units
+# Arc IJK Distance Mode
 
-## G20 / G21
+## G91.1
+
+Forces I, J, K arc offsets to be interpreted as incremental (relative).  
+GRBL uses incremental arc offsets by default.
+
+---
+
+# Feed Rate Mode
+
+| Command | Description |
+|----------|------------|
+| G93 | Inverse time feed rate |
+| G94 | Units per minute feed rate |
+
+GRBL typically operates in `G94`.
+
+---
+
+# Units Mode
 
 | Command | Units |
 |----------|--------|
 | G20 | Inches |
 | G21 | Millimeters |
 
-**Example:**
+---
 
-```gcode
-G21
-```
+# Cutter Radius Compensation
 
-- `G21` → Set units to millimeters  
+## G40
+
+Cancels cutter radius compensation.  
+(GRBL does not support G41/G42 dynamic cutter comp.)
 
 ---
 
-# Positioning Modes
+# Tool Length Offset
 
-## G90 — Absolute Positioning
-
-```gcode
-G90
-```
-
-- `G90` → Coordinates are interpreted as absolute values
-
-## G91 — Relative Positioning
+## G43.1 — Dynamic Tool Length Offset
 
 ```gcode
-G91
+G43.1 Z10
 ```
 
-- `G91` → Coordinates are interpreted relative to current position
+Applies tool length offset.
+
+## G49 — Cancel Tool Length Offset
+
+Cancels active tool length compensation.
 
 ---
 
-# Stored Position Commands
+# Program Mode (M Codes)
 
-## G28 — Go to Stored G28 Position
-
-**Description:**  
-Moves the machine to the predefined G28 position stored in the controller.
-
-**Important:**
-
-- The G28 position is stored in **machine coordinates**
-- G28 is NOT a homing command. Homing in GRBL is performed with: **$H**
-- The position must be previously defined using `G28.1`
-
-**Example:**
-
-```gcode
-G28
-```
-
-**Parameter Explanation:**
-
-- `G28` → Move to stored G28 machine position  
+| Command | Description |
+|----------|------------|
+| M0 | Program pause |
+| M1 | Optional pause |
+| M2 | Program end |
+| M30 | Program end and rewind |
 
 ---
 
-## G28.1 — Set G28 Position
+# Spindle State
 
-**Description:**  
-Stores the current machine position as the G28 position.
+| Command | Description |
+|----------|------------|
+| M3 | Spindle ON (clockwise) |
+| M4 | Spindle ON (counter-clockwise) |
+| M5 | Spindle OFF |
 
-**Example:**
+Example:
 
 ```gcode
-G28.1
+M3 S12000
 ```
 
-**Parameter Explanation:**
-
-- `G28.1` → Save current machine position as G28 reference  
-
-After executing `G28.1`, calling `G28` will return the machine to that saved location.
+- `S12000` → Spindle speed (RPM)
 
 ---
 
-# Coordinate System Command
+# Coolant State
 
-## G92 — Set Current Position
+| Command | Description |
+|----------|------------|
+| M7 | Mist coolant ON |
+| M8 | Flood coolant ON |
+| M9 | Coolant OFF |
 
-**Description:**  
-Defines the current position as a new coordinate reference.
+---
 
-**Example:**
+# Important Notes
 
-```gcode
-G92 X0 Y0 Z0
-```
+- Only one command per modal group can be active at a time.
+- Motion commands remain active until replaced.
+- Probe commands may generate:
+  - `ALARM:4`
+  - `ALARM:5`
+- G28 is not a homing command (`$H` performs homing).
+- GRBL executes commands deterministically and does not reinterpret G-code.
 
-**Parameter Explanation:**
-
-- `G92` → Set current position  
-- `X0` → Set current X as 0  
-- `Y0` → Set current Y as 0  
-- `Z0` → Set current Z as 0  
-
+RabbitGRBL follows GRBL behavior strictly.
