@@ -201,7 +201,7 @@ Moves the machine to the predefined G28 position stored in the controller.
 **Important:**
 
 - The G28 position is stored in **machine coordinates**
-- It is NOT the same as the homing command (`$H`)
+- G28 is NOT a homing command. Homing in GRBL is performed with: **$H**
 - The position must be previously defined using `G28.1`
 
 **Example:**
@@ -255,30 +255,3 @@ G92 X0 Y0 Z0
 - `Y0` → Set current Y as 0  
 - `Z0` → Set current Z as 0  
 
----
-
-# RabbitGRBL Motion Behavior
-
-RabbitGRBL:
-
-- Executes G-Code deterministically  
-- Does not reinterpret or modify commands  
-- Follows GRBL motion planning rules  
-- Executes exactly what is parsed  
-
-Machine behavior depends on:
-
-- GRBL firmware configuration  
-- Machine calibration (steps/mm)  
-- Feed rate and acceleration limits  
-- Mechanical condition  
-
----
-
-# Important Notes
-
-- G28 is NOT a homing command  
-- Homing in GRBL is performed with: `$H`  
-- G-Code execution depends on modal state (plane, units, positioning mode)  
-
-Correct CAM post-processing is essential for predictable CNC behavior.
