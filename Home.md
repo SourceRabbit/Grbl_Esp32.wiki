@@ -7,6 +7,12 @@ Built for the ESP32's higher processing power, Rabbit GRBL provides:
 - **Full GRBL v1.1 compatibility**  
   Every `$` system command, real-time command, G-code mode, and status report format follows the official GRBL specification.
 
+- **6-Axis Motion Support**  
+  Unlike classic GRBL (limited to 3 axes), Rabbit GRBL can control **X, Y, Z, A, B, and C axes**, enabling robotics, multi-axis CNC routers, pick-and-place systems, and automated mechanisms.
+
+- **High Step Rate Performance**  
+  Capable of generating up to **120 kHz step rates**, ensuring smooth motion even at high speeds, with high-resolution microstepping drivers.
+
 - **Enhanced performance on the ESP32**  
   The faster CPU, additional timers, and expanded I/O capabilities allow smoother motion control, faster planner execution, and more accurate real-time response.
 
