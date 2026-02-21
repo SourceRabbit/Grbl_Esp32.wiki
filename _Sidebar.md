@@ -12,6 +12,9 @@
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
 * [Axis Cloning](https://github.com/SourceRabbit/RabbitGRBL/wiki/Axis-Cloning)
 
+### Commands
+* [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
+
 ### User Commands
 * [User I/O Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#user-io-commands)
 * * [Types](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#types)
