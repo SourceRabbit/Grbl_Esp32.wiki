@@ -4,14 +4,14 @@ When Rabbit GRBL starts (power on or reset), it sends a welcome message to confi
 
 The welcome message format is:
 ```text
-Rabbit GRBL vx.Xx Build yyyymmdd
+Rabbit GRBL vX.Xx Build yyyymmdd
 ```
 ### Example
 ```text
 Rabbit GRBL v1.5 Build 20260222
 ```
 
-```Rabbit GRBL vx.Xx Build x``` for Example 
+```Rabbit GRBL vX.Xx Build X``` for Example 
 
 ### Message Breakdown
 
