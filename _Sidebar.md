@@ -13,7 +13,7 @@
 * [GRBL '$' Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-'$'-Commands)
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 
-## Interface
+### Interface
 * [Welcome Message](https://github.com/SourceRabbit/RabbitGRBL/wiki/Welcome-Message)
 * [Alarm Messages](https://github.com/SourceRabbit/RabbitGRBL/wiki/Alarm-Messages)
 
