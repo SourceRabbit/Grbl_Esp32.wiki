@@ -136,10 +136,14 @@ They will run after reset and may cause unintended movement.
 ---
 
 ## `$C` — Check G-Code Mode
-Processes incoming G-code **without moving the machine**.  
-Useful for validating programs and catching errors.
 
-Turning off check mode triggers an automatic soft reset.
+This command toggles **Check Mode** in Rabbit GRBL.
+
+When enabled, Rabbit GRBL processes all incoming G-code blocks exactly as it would during normal operation, fully parsing and validating them. However, no axis motion is executed, dwell commands are ignored, and the spindle and coolant outputs remain off.
+
+This mode allows users to verify how their G-code program is interpreted by the parser and detect potential errors before running a real job. If soft limits are enabled, soft limit violations are also checked.
+
+When Check Mode is toggled off, Rabbit GRBL performs an automatic soft reset (`^X`). This simplifies internal state management and ensures the controller returns to a clean and consistent state, preventing accidental job execution with unexpected or leftover modal states. A system reset guarantees a predictable starting condition before actual machining begins.
 
 ---
 
