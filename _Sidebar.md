@@ -14,6 +14,7 @@
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 
 ### Interface
+* [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
 * [Welcome Message](https://github.com/SourceRabbit/RabbitGRBL/wiki/Welcome-Message)
 * [Alarm Messages](https://github.com/SourceRabbit/RabbitGRBL/wiki/Alarm-Messages)
 
