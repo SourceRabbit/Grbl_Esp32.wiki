@@ -1,4 +1,4 @@
-Hardware for use with Grbl_ESP32
+Hardware for use with Rabbit GRBL
 
 ## ESP32 CPU
 
