@@ -167,7 +167,7 @@ $J=G91 X5 F200
 Notes:
 
 - Jog commands do **not** modify modal state.
-- Can be cancelled with real-time commands (`!`, jog cancel, etc.).
+- Can be cancelled with the [Jog Cancel](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands#0x85--jog-cancel) real-time commands.
 - Soft-limit violations return an error but do not trigger an ALARM.
 
 ---
