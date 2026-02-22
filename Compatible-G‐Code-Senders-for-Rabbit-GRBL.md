@@ -8,10 +8,9 @@ For the best compatibility, stability, and full feature support, we recommend us
 
 ### Focus – [Windows, Mac, Linux]
 
-Download from:  
-https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm  
-
 ![Focus Screenshot](https://cdn.sourcerabbit.com/Data/FluidNCWiki/Focus.png)
+
+**Download from:** [https://www.sourcerabbit.com](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm ) 
 
 Focus is a professional, PC-based CNC control system fully compatible with Rabbit GRBL, including native **6-axis support (X, Y, Z, A, B, C)**. It is designed to take full advantage of Rabbit GRBL’s multi-axis capabilities, providing stable high-speed streaming, real-time control, and advanced machine management features.
 
@@ -21,9 +20,9 @@ With a modern, responsive interface and cross-platform support (**Windows**, **m
 
 ### Universal G-code Sender (UGS) – [Windows, Mac, Linux]
 
-Download from: [https://github.com/winder/Universal-G-Code-Sender](https://github.com/winder/Universal-G-Code-Sender)  
-
 ![UGS main window](https://github.com/winder/Universal-G-Code-Sender/raw/master/pictures/2.0_platform_ugs_platform.png)
+
+**Download from:** [https://github.com/winder/Universal-G-Code-Sender](https://github.com/winder/Universal-G-Code-Sender)  
 
 Universal G-code Sender (UGS) is a cross-platform Java-based GUI for controlling Grbl-compatible CNC machines, including Rabbit GRBL. It provides reliable G-code streaming, real-time machine control, and 2D/3D toolpath visualization, making it a solid choice for general CNC operation and testing.
 
