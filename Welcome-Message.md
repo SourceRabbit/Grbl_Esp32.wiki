@@ -1,6 +1,4 @@
 When Rabbit GRBL starts (power on or reset), it sends a welcome message to confirm:
-
-- the firmware is running
 - the version installed
 - the build date
 
