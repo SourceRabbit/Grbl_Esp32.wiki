@@ -154,8 +154,20 @@ Used after limit switch triggers, lost position errors, etc.
 ---
 
 ## `$H` — Run Homing Cycle
-Starts the homing routine to establish machine coordinates.  
-Required if homing is enabled.
+
+This command is the only way to execute the homing cycle in Rabbit GRBL.  
+Unlike some motion controllers that use a dedicated G-code command for homing, Rabbit GRBL follows the G-code standard, where homing is handled as a controller-level command, not as a G-code instruction.
+
+TIP: After completing a homing cycle, instead of manually jogging the machine to a preferred working area every time, you can define a preset position using `G28` or `G30`.
+
+To set a post-homing position:
+
+1. Jog the machine to the desired location.
+2. Enter `G28.1` (or `G30.1`) to store that position.
+
+After running `$H`, you can simply enter `G28` (or `G30`) and the machine will automatically move to the stored position.
+
+A common and safe practice is to move the XY axes toward the center of the workspace and keep the Z-axis raised. This reduces the risk of tool interference and prevents the spindle from catching on fixtures or material.
 
 ---
 
