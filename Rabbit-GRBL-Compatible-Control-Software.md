@@ -1,38 +1,4 @@
-_This wiki page is intended to provide basic instructions on how to talk to Rabbit GRBL and which G-code senders work well with it. Feel free to contribute and help keep this page up-to-date!_  
-
----
-
-## Getting Started (For New Users)
-
-After flashing **Rabbit GRBL** to your controller, connecting to it is very simple.  
-You can use any serial terminal (Arduino IDE Serial Monitor, CoolTerm, PuTTY, etc.) or a dedicated G-code sender such as **UGS** or **Focus**.
-
-1. Connect your Rabbit GRBL controller to your computer via USB (or serial).
-2. Open your serial terminal or G-code sender.
-3. Select the correct serial/COM port for your controller.
-4. Set the baud rate to **115200**, 8 data bits, no parity, 1 stop bit (8N1).
-5. Make sure the line ending is set to **LF (`\n`)** or **CR+LF (`\r\n`)**.
-6. Connect to the port.
-
-On a successful connection you should see a welcome message similar to:
-
-```text
-Rabbit GRBL v1.5 ['$' for help]
-```
-
-From here you can:
-
-- Send simple G-code commands (e.g. `G0 X10 Y10`) to test motion.
-- Type `$` to see a list of Rabbit GRBL system commands.
-- Type `$$` to see all current settings.
-
-When you feel comfortable and want to run full G-code programs, it’s recommended to use a dedicated G-code sender.
-
----
-
-## G-Code Sending Programs for Rabbit GRBL
-
-Rabbit GRBL is **protocol-compatible with Grbl 1.1h**, so most modern Grbl senders will work out of the box.  
+Rabbit GRBL is **protocol-compatible with Grbl 1.1h**, so most modern Grbl g-code senders will work out of the box.  
 Below are two recommended options that are well-tested with Rabbit GRBL.
 
 ---
