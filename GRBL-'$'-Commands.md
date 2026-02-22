@@ -148,8 +148,16 @@ When Check Mode is toggled off, Rabbit GRBL performs an automatic soft reset (`^
 ---
 
 ## `$X` — Kill Alarm Lock
-Clears an alarm lock state so movement commands can be executed again.  
-Used after limit switch triggers, lost position errors, etc.
+
+Rabbit GRBL enters **Alarm mode** when a critical condition occurs, such as a hard limit trigger, an abort during a cycle, or when the controller does not know its machine position.
+
+If homing is enabled, Rabbit GRBL will enter Alarm mode at power-up because the machine position is unknown. In this state, all G-code commands are locked until a homing cycle (`$H`) is completed.
+
+The `$X` command clears the alarm lock and re-enables G-code execution without performing homing. This can be useful, for example, to move the machine away from limit switches.
+
+However, use this command with extreme caution. The machine position is likely undefined, and the controller may not be where you expect it to be. It is strongly recommended to use `G91` (incremental mode) and perform short, controlled moves. A homing cycle or a full reset should be executed immediately afterward.
+
+Startup lines do not execute after a `$X` command. Once the alarm condition has been resolved, perform a reset to return the controller to a known and consistent state. After reset, startup lines will execute normally.
 
 ---
 
