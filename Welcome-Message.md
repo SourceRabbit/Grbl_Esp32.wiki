@@ -11,8 +11,6 @@ Rabbit GRBL vX.Xx Build yyyymmdd
 Rabbit GRBL v1.5 Build 20260222
 ```
 
-```Rabbit GRBL vX.Xx Build X``` for Example 
-
 ### Message Breakdown
 
 | Part | Meaning |
