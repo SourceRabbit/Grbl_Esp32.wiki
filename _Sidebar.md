@@ -13,6 +13,9 @@
 * [GRBL '$' Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-'$'-Commands)
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 
+## Interface
+* [Alarm Messages](https://github.com/SourceRabbit/RabbitGRBL/wiki/Alarm-Messages)
+
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
 * [Axis Cloning](https://github.com/SourceRabbit/RabbitGRBL/wiki/Axis-Cloning)
