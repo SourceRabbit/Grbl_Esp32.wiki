@@ -47,7 +47,7 @@ G0 X10\n
 Rabbit GRBL will respond:
 
 ```
-ok
+ok\n
 ```
 
 ### Key Rules
