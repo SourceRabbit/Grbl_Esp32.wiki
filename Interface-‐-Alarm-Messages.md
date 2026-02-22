@@ -1,5 +1,3 @@
-## Alarm Messages – Rabbit GRBL
-
 An Alarm is an emergency state. When something has gone seriously wrong during machine operation,  
 Rabbit GRBL enters **alarm mode** to protect the machine and the workpiece.
 
