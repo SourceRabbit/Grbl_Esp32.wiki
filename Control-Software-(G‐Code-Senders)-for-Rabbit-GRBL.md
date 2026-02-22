@@ -1,5 +1,8 @@
-Rabbit GRBL is **protocol-compatible with Grbl 1.1h**, so most modern Grbl g-code senders will work out of the box.  
-Below are two recommended options that are well-tested with Rabbit GRBL.
+Rabbit GRBL is **fully protocol-compatible with Grbl 1.1h**, meaning it uses the same communication structure, status report format, and command handling behavior. Because of this strict compatibility, most modern Grbl-compatible G-code senders can connect and operate with Rabbit GRBL out of the box, without requiring special configuration or custom drivers.
+
+This allows users to choose the interface that best fits their workflow — whether that is a lightweight streaming tool or a fully featured CNC control environment.
+
+For the best compatibility, stability, and full feature support, we recommend using one of the tested applications listed below.
 
 ---
 
