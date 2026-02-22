@@ -1,6 +1,20 @@
 Settings are options that affect the behavior of Rabbit Grbl. They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles. 
 
-To view the Grbl settings, type `$$` and press enter after connecting to Grbl. Grbl should respond with a list of the current system settings, as shown in the example below. 
+You can change any setting at any time by sending:
+```
+$ID=VALUE
+```
+
+For example:
+
+```
+$100=250.000
+```
+
+Settings are stored in non-volatile memory, meaning their values are preserved even when power is turned off. 
+Any change you make will persist across reboots and power cycles.
+
+To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit GRBL should respond with a list of the current system settings, as shown in the table below. 
 
 | Settings and sample values | Description |
 | --- | --- |
