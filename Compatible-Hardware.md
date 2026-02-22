@@ -8,7 +8,7 @@ Rabbit GRBL runs on the **ESP32** platform. Espressif provides the ESP32 as a st
 
 The image shows the **ESP32-DevKitC-32D development board**, a widely used ESP32-based module suitable for running Rabbit GRBL.
 
-<img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Compatible-Hardware/ESP32-NodeMCU-32D.png" width="400">
+<img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Compatible-Hardware/ESP32-NodeMCU-32D.png" width="360">
 
 Commonly used and tested development boards include:
 
