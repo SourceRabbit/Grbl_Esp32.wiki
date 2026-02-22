@@ -39,6 +39,8 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 Prints all configuration settings (steps/mm, max rate, acceleration, limits, etc.).  
 Values are stored in EEPROM and persist across power cycles.
 
+See [Rabbit GRBL Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/Rabbit-GRBL-Settings) for more details.
+
 ---
 
 ## `$x=val` — Write Setting
