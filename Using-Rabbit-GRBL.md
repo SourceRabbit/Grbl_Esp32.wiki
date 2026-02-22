@@ -37,9 +37,10 @@ Below are two recommended options that are well-tested with Rabbit GRBL.
 
 ---
 
-### Focus – CNC Control Software by SourceRabbit
+### Focus – CNC Control Software by SourceRabbit – Java Cross-Platform
 
-[Focus](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm)  
+Download from: [https://www.sourcerabbit.com](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm)  
+
 ![Focus Screenshot](https://cdn.sourcerabbit.com/Data/FluidNCWiki/Focus.png)
 
 **Focus** is not just another G-code sender – it is an **autonomous PC-based control system** for CNC machines running Rabbit GRBL or standard Grbl firmware.
@@ -69,11 +70,13 @@ Key characteristics:
 - Technical support from SourceRabbit
 
 Focus is the recommended choice if you want a **dedicated, production-ready control environment** tailored for Rabbit GRBL.
+
 ---
 
 ### Universal G-code Sender (UGS) – Java Cross-Platform
 
-[Universal G-code Sender (UGS)](https://github.com/winder/Universal-G-Code-Sender)  
+Download from: [https://github.com/winder/Universal-G-Code-Sender](https://github.com/winder/Universal-G-Code-Sender)  
+
 ![UGS main window](https://github.com/winder/Universal-G-Code-Sender/raw/master/pictures/2.0_platform_ugs_platform.png)
 
 **UGS** is a full-featured cross-platform GUI (Windows, macOS, Linux) written in Java. It can:
