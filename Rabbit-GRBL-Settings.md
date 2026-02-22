@@ -106,16 +106,20 @@ This setting inverts the step pulse signal. By default, a step signal starts at 
 
 This invert mask setting is a value which stores the axes to invert as bit flags. You really don't need to completely understand how it works. You simply need to enter the settings value for the axes you want to invert. For example, if you want to invert the X and Z axes, you'd send `$2=5` to Grbl and the setting should now read `$2=5 (step port invert mask:00000101)`.
 
-| Setting Value | Mask |Invert X | Invert Y | Invert Z |
-|:-------------:|:----:|:-------:|:--------:|:--------:|
-| 0 | 00000000 |N | N | N |
-| 1 | 00000001 |Y | N | N |
-| 2 | 00000010 |N | Y | N |
-| 3 | 00000100 |N | N | Y |
-| 4 | 00000011 |Y | Y | N |
-| 5 | 00000101 |Y | N | Y |
-| 6 | 00000110 |N | Y | Y |
-| 7 | 00000111 |Y | Y | Y |
+| Setting Value | Mask (Binary) | Invert X | Invert Y | Invert Z | Invert A | Invert B | Invert C |
+|:-------------:|:-------------:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0  | 000000 | N | N | N | N | N | N |
+| 1  | 000001 | Y | N | N | N | N | N |
+| 2  | 000010 | N | Y | N | N | N | N |
+| 3  | 000011 | Y | Y | N | N | N | N |
+| 4  | 000100 | N | N | Y | N | N | N |
+| 5  | 000101 | Y | N | Y | N | N | N |
+| 6  | 000110 | N | Y | Y | N | N | N |
+| 7  | 000111 | Y | Y | Y | N | N | N |
+| 8  | 001000 | N | N | N | Y | N | N |
+| 16 | 010000 | N | N | N | N | Y | N |
+| 32 | 100000 | N | N | N | N | N | Y |
+| 63 | 111111 | Y | Y | Y | Y | Y | Y |
 
 ------
 
@@ -322,16 +326,21 @@ Max: 30 seconds
 This Setting tells Grbl the order of axes to home and how many to home in each cycle.<br> 
 Example: $50=00000100  to home Z on the first cycle and $51=00000011 to home X and Y on the second cycle.
 
-| Setting Value | Mask |X Axis | Y Axis| Z Axis |
-|:-------------:|:----:|:-------:|:--------:|:--------:|
-| 0 | 00000000 |N | N | N |
-| 1 | 00000001 |Y | N | N |
-| 2 | 00000010 |N | Y | N |
-| 3 | 00000100 |N | N | Y |
-| 4 | 00000011 |Y | Y | N |
-| 5 | 00000101 |Y | N | Y |
-| 6 | 00000110 |N | Y | Y |
-| 7 | 00000111 |Y | Y | Y |
+
+| Setting Value | Mask (Binary) | X | Y | Z | A | B | C |
+|:-------------:|:-------------:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0  | 000000 | N | N | N | N | N | N |
+| 1  | 000001 | Y | N | N | N | N | N |
+| 2  | 000010 | N | Y | N | N | N | N |
+| 3  | 000011 | Y | Y | N | N | N | N |
+| 4  | 000100 | N | N | Y | N | N | N |
+| 5  | 000101 | Y | N | Y | N | N | N |
+| 6  | 000110 | N | Y | Y | N | N | N |
+| 7  | 000111 | Y | Y | Y | N | N | N |
+| 8  | 001000 | N | N | N | Y | N | N |
+| 16 | 010000 | N | N | N | N | Y | N |
+| 32 | 100000 | N | N | N | N | N | Y |
+| 63 | 111111 | Y | Y | Y | Y | Y | Y |
 
 ------
 
