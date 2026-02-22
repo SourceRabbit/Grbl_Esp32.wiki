@@ -9,6 +9,7 @@
 * [Spindle Types](https://github.com/SourceRabbit/RabbitGRBL/wiki/Spindle-Types)
 
 ### Compatibility
+* [Compatible Hardware](https://github.com/SourceRabbit/RabbitGRBL/wiki/Compatible-Hardware)
 * [Compatible G-Code Senders](https://github.com/SourceRabbit/RabbitGRBL/wiki/Compatible-G%E2%80%90Code-Senders-for-Rabbit-GRBL)
 
 ### Commands
