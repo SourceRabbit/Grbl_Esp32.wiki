@@ -1,4 +1,6 @@
-Hardware for use with Rabbit GRBL
+Rabbit GRBL is designed to run on ESP32-based hardware platforms, offering high performance, flexibility, and multi-axis support. Choosing the correct hardware is important to ensure stable operation, proper I/O availability, and reliable CNC control.
+
+This section provides guidance on compatible development boards and hardware platforms that can be used with Rabbit GRBL. While many ESP32 boards follow similar designs, not all variants are equally suitable for CNC applications, so careful selection is recommended.
 
 ## ESP32 CPU
 
