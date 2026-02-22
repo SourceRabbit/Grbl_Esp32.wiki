@@ -85,11 +85,27 @@ Example:
 ## `$I` — View Build Info
 Prints firmware version and optional custom identifier.
 
-To set an identifier:
+When sent to the controller, it responds with structured status lines such as:
+```text
+[VER:1.1h.20260222]
+[OPT:MPH]
+```
+### Description
 
-```
-$I=MYMACHINE
-```
+- **`[VER:1.1h.20260222]`**  
+  Contains the GRBL core version (`1.1h`) and the firmware build date in `YYYYMMDD` format.
+
+- **`[OPT:MPH]`**  
+  Lists the compile-time options enabled in the firmware.
+
+### Why It Matters
+
+G-code senders use the `VER` string to determine how the controller’s **Status Report** should be parsed.
+
+Rabbit GRBL reports `VER:1.1h` because its Status Report message format is **100% compatible with the GRBL 1.1h Status Report structure**.  
+
+This ensures that G-code senders designed for GRBL 1.1h can correctly interpret and parse the status messages returned by Rabbit GRBL.
+
 
 ---
 
