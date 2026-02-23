@@ -1,4 +1,31 @@
-To choose the machine type open the **src/Machine.h** file and change the **"#include "Machines/4Axis_CNC_Motherboard_1_3.h"**
-line with the appropriate file that holds your machine settings.
+Open the following file:
 
-You will find the settings for SourceRabbit products inside the **"[src/Machines](https://github.com/SourceRabbit/RabbitGRBL/tree/main/Grbl_Esp32/src/Machines)"** folder. 
+    RabbitGRBL/src/Machine.h
+
+Inside this file, machine configurations are grouped by category:
+
+- SourceRabbit Motion Controllers
+- SourceRabbit Machines
+- Genmitsu Machines
+- Other Boards
+- Custom Machines
+
+Example:
+
+    // SourceRabbit Motion Controllers
+    #include "Machines/MotionControllers/SourceRabbit/rabbit_board_4axis_1_2.h"
+
+### How to Select Your Machine
+
+1. Locate the machine configuration that matches your hardware.
+2. Uncomment the corresponding `#include` line.
+3. Ensure that all other machine `#include` lines remain commented.
+
+⚠ Only **one** machine configuration must be active at a time.
+
+If multiple configurations are enabled simultaneously, the firmware will not compile correctly.
+
+After selecting the correct configuration:
+
+- Save the file
+- Rebuild and upload the firmware
