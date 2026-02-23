@@ -5,28 +5,28 @@ They can be issued **at any time**, and RabbitGRBL will react within **milliseco
 
 | Command | ASCII / Hex | Description |
 |--------|--------------|-------------|
-| `Ctrl+X` | `0x18` | Soft Reset |
-| `?` | `0x3F` | Status Report Query |
-| `~` | `0x7E` | Cycle Start / Resume |
-| `!` | `0x21` | Feed Hold |
-| `0x84` | Extended ASCII | Safety Door |
-| `0x85` | Extended ASCII | Jog Cancel |
-| `0x90` | Feed Override | Set Feed = 100% |
-| `0x91` | Feed Override | Feed +10% |
-| `0x92` | Feed Override | Feed −10% |
-| `0x93` | Feed Override | Feed +1% |
-| `0x94` | Feed Override | Feed −1% |
-| `0x95` | Rapid Override | Rapid 100% |
-| `0x96` | Rapid Override | Rapid 50% |
-| `0x97` | Rapid Override | Rapid 25% |
-| `0x99` | Spindle Override | Spindle 100% |
-| `0x9A` | Spindle Override | Spindle +10% |
-| `0x9B` | Spindle Override | Spindle −10% |
-| `0x9C` | Spindle Override | Spindle +1% |
-| `0x9D` | Spindle Override | Spindle −1% |
-| `0x9E` | Spindle Control | Toggle Spindle Stop |
-| `0xA0` | Coolant Control | Toggle Flood Coolant |
-| `0xA1` | Coolant Control | Toggle Mist Coolant |
+| [`Ctrl+X`](#0x18-ctrlx--soft-reset) | `0x18` | Soft Reset |
+| [`?`](#--status-report-query) | `0x3F` | Status Report Query |
+| [`~`](#--cycle-start--resume) | `0x7E` | Cycle Start / Resume |
+| [`!`](#--feed-hold) | `0x21` | Feed Hold |
+| [`0x84`](#0x84--safety-door) | Extended ASCII | Safety Door |
+| [`0x85`](#0x85--jog-cancel) | Extended ASCII | Jog Cancel |
+| [`0x90`](#feed-override-commands) | Feed Override | Set Feed = 100% |
+| [`0x91`](#feed-override-commands) | Feed Override | Feed +10% |
+| [`0x92`](#feed-override-commands) | Feed Override | Feed −10% |
+| [`0x93`](#feed-override-commands) | Feed Override | Feed +1% |
+| [`0x94`](#feed-override-commands) | Feed Override | Feed −1% |
+| [`0x95`](#rapid-override-commands) | Rapid Override | Rapid 100% |
+| [`0x96`](#rapid-override-commands) | Rapid Override | Rapid 50% |
+| [`0x97`](#rapid-override-commands) | Rapid Override | Rapid 25% |
+| [`0x99`](#spindle-speed-override-commands) | Spindle Override | Spindle 100% |
+| [`0x9A`](#spindle-speed-override-commands) | Spindle Override | Spindle +10% |
+| [`0x9B`](#spindle-speed-override-commands) | Spindle Override | Spindle −10% |
+| [`0x9C`](#spindle-speed-override-commands) | Spindle Override | Spindle +1% |
+| [`0x9D`](#spindle-speed-override-commands) | Spindle Override | Spindle −1% |
+| [`0x9E`](#0x9e--toggle-spindle-stop) | Spindle Control | Toggle Spindle Stop |
+| [`0xA0`](#0xa0--toggle-flood-coolant) | Coolant Control | Toggle Flood Coolant |
+| [`0xA1`](#0xa1--toggle-mist-coolant) | Coolant Control | Toggle Mist Coolant |
 
 ---
 
