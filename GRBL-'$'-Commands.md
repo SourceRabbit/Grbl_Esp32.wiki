@@ -13,25 +13,27 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 
 # Summary of `$` Commands
 
+# Summary of `$` Commands
+
 | Command | Description |
 |---------|-------------|
-| `$$` | View all Rabbit GRBL settings |
-| `$x=val` | Change a Rabbit GRBL setting |
-| `$#` | View G-code parameters (offsets, probe data) |
-| `$G` | View G-code parser modal state |
-| `$I` | View build info string |
-| `$N` | View startup blocks |
-| `$Nx=line` | Save a startup block |
-| `$C` | Check G-code mode (no movement) |
-| `$X` | Kill alarm lock |
-| `$H` | Run homing cycle |
-| `$J=line` | Execute jog command |
-| `$A` & `$A=id` | List all Rabbit GRBL alarm codes and titles |
-| `$E` & `$E=id` | List all Rabbit GRBL error codes and titles |
-| `$RST=$` | Restore settings to defaults |
-| `$RST=#` | Clear work coordinate offsets |
-| `$RST=*` | Factory reset Rabbit GRBL EEPROM |
-| `$SLP` | Enter sleep mode |
+| [`$$`](#-view-rabbit-grbl-settings) | View all Rabbit GRBL settings |
+| [`$x=val`](#xval--write-setting) | Change a Rabbit GRBL setting |
+| [`$#`](#-view-g-code-parameters) | View G-code parameters (offsets, probe data) |
+| [`$G`](#g--view-parser-state) | View G-code parser modal state |
+| [`$I`](#i--view-build-info) | View build info string |
+| [`$N`](#n--view-startup-blocks) | View startup blocks |
+| [`$Nx=line`](#nxline--save-startup-block) | Save a startup block |
+| [`$C`](#c--check-g-code-mode) | Check G-code mode (no movement) |
+| [`$X`](#x--kill-alarm-lock) | Kill alarm lock |
+| [`$H`](#h--run-homing-cycle) | Run homing cycle |
+| [`$J=line`](#jline--jog-mode) | Execute jog command |
+| [`$A` & `$A=id`](#a--list-alarm-codes) | List all Rabbit GRBL alarm codes and titles |
+| [`$E` & `$E=id`](#e--list-error-codes) | List all Rabbit GRBL error codes and titles |
+| [`$RST=$`](#rst--restore-rabbit-grbl-settings) | Restore settings to defaults |
+| [`$RST=#`](#rst--clear-offsets) | Clear work coordinate offsets |
+| [`$RST=*`](#rst--full-eeprom-reset) | Factory reset Rabbit GRBL EEPROM |
+| [`$SLP`](#slp--sleep-mode) | Enter sleep mode |
 
 ---
 
