@@ -10,7 +10,7 @@
 
 ### Compatibility
 * [Compatible Hardware](https://github.com/SourceRabbit/RabbitGRBL/wiki/Compatible-Hardware)
-* [Compatible G-Code Senders](https://github.com/SourceRabbit/RabbitGRBL/wiki/Compatible-G-Code-Senders)
+* [Compatible G-Code Senders](https://github.com/SourceRabbit/RabbitGRBL/wiki/Compatible-GCode-Senders)
 
 ### Commands
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
