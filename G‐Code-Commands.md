@@ -547,43 +547,15 @@ M9          ; turn all coolants OFF
 
 Controls digital output pins directly from G-code.
 
-| Command | Description |
-|---------|-------------|
-| M62 P{n} | Digital output ON — synchronized with motion buffer |
-| M63 P{n} | Digital output OFF — synchronized with motion buffer |
-| M64 P{n} | Digital output ON — immediate |
-| M65 P{n} | Digital output OFF — immediate |
-
-```gcode
-M62 P0    ; turn ON digital pin 0, wait for buffer sync
-M63 P1    ; turn OFF digital pin 1, wait for buffer sync
-M64 P2    ; turn ON digital pin 2 immediately
-M65 P3    ; turn OFF digital pin 3 immediately
-```
-
-- **Sync variants (M62/M63):** execution waits for the motion buffer to empty before applying
-- **Immediate variants (M64/M65):** applied instantly without waiting for motion to complete
-- **P word is mandatory** — omitting it causes an error
-- Valid pin range: `P0` to `P3` — exceeding it causes an error
+See [User I/O Commands Page](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
 
 ---
 
 ## M67 / M68 — Analog Output Control
 
-| Command | Description |
-|---------|-------------|
-| M67 E{n} Q{value} | Analog output — synchronized with motion buffer |
-| M68 E{n} Q{value} | Analog output — immediate |
+Controls analog output pins directly from G-code.
 
-```gcode
-M67 E0 Q75.0   ; set analog output 0 to 75%, synced to motion
-M68 E0 Q50.0   ; set analog output 0 to 50%, immediately
-```
-
-- `E` → Output channel (0–3)
-- `Q` → Output value as a percentage (0.0–100.0), automatically clamped to valid range
-- **Both E and Q words are mandatory** — omitting either causes an error
-- Sync variant (M67) waits for the motion buffer to empty before applying
+See [User I/O Commands Page](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
 
 ---
 
