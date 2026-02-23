@@ -16,7 +16,7 @@
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
 * [GRBL '$' Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-'$'-Commands)
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
-* [User I/O Commands M62, M63, M64, M65, M67, M68] (https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
+* [User I/O Commands] (https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
 
 ### Interface
 * [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
