@@ -12,21 +12,21 @@ When a new command from the same group is issued, it replaces the previous one.
 
 | Modal Group | Member Words | Default |
 |-------------|--------------|---------|
-| Motion Mode | G0, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80 | G1 |
-| Plane Select | G17, G18, G19 | G17 |
-| Distance Mode | G90, G91 | G90 |
-| Arc IJK Distance Mode | G91.1 | G91.1 |
-| Feed Rate Mode | G93, G94 | G94 |
-| Units Mode | G20, G21 | G21 |
-| Cutter Radius Compensation | G40 | G40 |
-| Tool Length Offset | G43.1, G49 | G49 |
-| Coordinate System Select | G54, G55, G56, G57, G58, G59 | G54 |
+| Motion Mode | [G0](#g0--rapid-positioning), [G1](#g1--linear-interpolation), [G2/G3](#g2--g3--circular-interpolation), [G38.2/G38.3/G38.4/G38.5](#g382--g383--g384--g385--probing-cycles), [G80](#g80--cancel-motion-mode) | G1 |
+| Plane Select | [G17/G18/G19](#g17--g18--g19--plane-select) | G17 |
+| Distance Mode | [G90/G91](#g90--g91--distance-mode) | G90 |
+| Arc IJK Distance Mode | [G91.1](#g911--arc-ijk-distance-mode) | G91.1 |
+| Feed Rate Mode | [G93/G94](#g93--g94--feed-rate-mode) | G94 |
+| Units Mode | [G20/G21](#g20--g21--units-mode) | G21 |
+| Cutter Radius Compensation | [G40](#g40--cancel-cutter-radius-compensation) | G40 |
+| Tool Length Offset | [G43.1/G49](#g431--g49--tool-length-offset) | G49 |
+| Coordinate System Select | [G54/G55/G56/G57/G58/G59](#g54--g55--g56--g57--g58--g59--coordinate-system-select) | G54 |
 | Control Mode | G61 | G61 |
-| Program Mode | M0, M1, M2, M30 | — |
-| Spindle State | M3, M4, M5 | M5 |
-| Coolant State | M7, M8, M9 | M9 |
-| Tool Change | M6 | — |
-| User I/O Control | M62, M63, M64, M65, M67, M68<br> [(See User I/O Commands Page)](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands) | — |
+| Program Mode | [M0](#m0--program-pause), [M1](#m0--program-pause), [M2/M30](#m2--m30--program-end) | — |
+| Spindle State | [M3/M4/M5](#m3--m4--m5--spindle-state) | M5 |
+| Coolant State | [M7/M8/M9](#m7--m8--m9--coolant-state) | M9 |
+| Tool Change | [M6](#m6--tool-change) | — |
+| User I/O Control | M62, M63, M64, M65, M67, M68<br>[(See User I/O Commands Page)](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands) | — |
 
 ---
 
@@ -37,16 +37,16 @@ Multiple non-modal commands cannot appear in the same block.
 
 | Command | Description |
 |---------|-------------|
-| G4 | Dwell — pause for P milliseconds |
-| G10 L2 | Set work coordinate system axis values |
-| G10 L20 | Set coordinate system at current position |
-| G28 | Go to predefined home position 0 |
-| G28.1 | Save current position as home 0 |
-| G30 | Go to predefined home position 1 |
-| G30.1 | Save current position as home 1 |
-| G53 | Move in absolute machine coordinates (one block only) |
-| G92 | Set coordinate offset |
-| G92.1 | Clear coordinate offset |
+| [G4](#g4--dwell) | Dwell — pause for P milliseconds |
+| [G10 L2](#g10-l2--set-absolute-coordinate-values) | Set work coordinate system axis values |
+| [G10 L20](#g10-l20--set-coordinate-system-at-current-position) | Set coordinate system at current position |
+| [G28](#g28--g30--go-to-predefined-position) | Go to predefined home position 0 |
+| [G28.1](#g281--g301--save-home-position) | Save current position as home 0 |
+| [G30](#g28--g30--go-to-predefined-position) | Go to predefined home position 1 |
+| [G30.1](#g281--g301--save-home-position) | Save current position as home 1 |
+| [G53](#g53--absolute-machine-coordinate-override) | Move in absolute machine coordinates (one block only) |
+| [G92](#g92--set-coordinate-offset) | Set coordinate offset |
+| [G92.1](#g921--reset-coordinate-offset) | Clear coordinate offset |
 
 ---
 
