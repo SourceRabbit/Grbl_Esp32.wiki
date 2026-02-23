@@ -26,7 +26,7 @@ When a new command from the same group is issued, it replaces the previous one.
 | Spindle State | M3, M4, M5 | M5 |
 | Coolant State | M7, M8, M9 | M9 |
 | Tool Change | M6 | — |
-| User I/O Control | M62, M63, M64, M65, M67, M68 | — |
+| User I/O Control | M62, M63, M64, M65, M67, M68<br> [(See User I/O Commands Page)](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands) | — |
 
 ---
 
