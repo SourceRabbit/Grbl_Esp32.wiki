@@ -364,11 +364,11 @@ but does **not** fully retract to the R plane between pecks.
 A full retract to R is performed only at the end of the cycle.
 
 ```gcode
-G81 X10 Y10 Z-15 R2 F100     ; first hole — defines Z, R, F
-G73 X10 Y10 Z-15 R2 Q3 F100  ; first hole — defines Z, R, Q, F
-G73 X30 Y10                   ; second hole at X30 Y10 — reuses Z, R, Q, F
-G73 X50 Y10                   ; third hole at X50 Y10
-G80                           ; cancel canned cycle
+G81 X10 Y10 Z-15 R2 F100     (first hole — defines Z, R, F)
+G73 X10 Y10 Z-15 R2 Q3 F100  (first hole — defines Z, R, Q, F)
+G73 X30 Y10                  (second hole at X30 Y10 — reuses Z, R, Q, F)
+G73 X50 Y10                  (third hole at X50 Y10)
+G80                          (cancel canned cycle)
 ```
 
 ### Parameters
@@ -428,10 +428,10 @@ The tool rapids to the target XY, feeds down to the drilling depth Z,
 then rapids back to the retract plane R.
 
 ```gcode
-G81 X10 Y10 Z-15 R2 F100   ; first hole — defines Z, R, F
-G81 X30 Y10                 ; second hole at X30 Y10 — reuses Z, R, F
-G81 X50 Y10                 ; third hole at X50 Y10
-G80                         ; cancel canned cycle
+G81 X10 Y10 Z-15 R2 F100   (first hole — defines Z, R, F)
+G81 X30 Y10                (second hole at X30 Y10 — reuses Z, R, F)
+G81 X50 Y10                (third hole at X50 Y10)
+G80                        (cancel canned cycle)
 ```
 
 ### Parameters
@@ -469,10 +469,10 @@ The tool drills in incremental steps (pecks), **fully retracting to the R plane*
 to clear chips before continuing.
 
 ```gcode
-G83 X10 Y10 Z-15 R2 Q3 F100  ; first hole — defines Z, R, Q, F
-G83 X30 Y10                   ; second hole at X30 Y10 — reuses Z, R, Q, F
-G83 X50 Y10                   ; third hole at X50 Y10
-G80                           ; cancel canned cycle
+G83 X10 Y10 Z-15 R2 Q3 F100  (first hole — defines Z, R, Q, F)
+G83 X30 Y10                  (second hole at X30 Y10 — reuses Z, R, Q, F)
+G83 X50 Y10                  (third hole at X50 Y10)
+G80                          (cancel canned cycle)
 ```
 
 ### Parameters
