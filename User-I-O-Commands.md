@@ -1,5 +1,3 @@
-## User I/O Commands
-
 This is for generic I/O control. These could be for cooling fans, clamping, valves, etc. These could be digital (on/off) or analog (PWM). This allows you to do gcode rather than special coding.
 
 ### Types
