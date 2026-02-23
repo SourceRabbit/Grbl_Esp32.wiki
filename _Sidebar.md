@@ -16,6 +16,7 @@
 * [G‐Code Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/G‐Code-Commands)
 * [GRBL '$' Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/GRBL-'$'-Commands)
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
+* [User I/O Commands M62, M63, M64, M65, M67, M68] (https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
 
 ### Interface
 * [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
@@ -26,18 +27,3 @@
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
 * [Axis Cloning](https://github.com/SourceRabbit/RabbitGRBL/wiki/Axis-Cloning)
-
-
-### User Commands
-* [User I/O Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#user-io-commands)
-* * [Types](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#types)
-* * * [M62 - M65 Digital Output Control](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#m62---m65-digital-output-control)
-* * * [M67 - M68 Digital Output Control](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#m67---m68-digital-output-control)
-* * [Pin Numbering](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#pin-numbering)
-* * [Synchronized](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#synchronized)
-
-* [Special Behaviors](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#special-behaviors)
-* * [Setup](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#special-behaviors)
-* * [Frequency](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#frequency)
-* * [Resolution](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#resolution)
-* * [Duty](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-Commands#duty)
