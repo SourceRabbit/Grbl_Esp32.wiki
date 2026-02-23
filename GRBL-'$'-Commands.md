@@ -26,6 +26,8 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | `$X` | Kill alarm lock |
 | `$H` | Run homing cycle |
 | `$J=line` | Execute jog command |
+| `$A` | List all Rabbit GRBL alarm codes and titles |
+| `$E` | List all Rabbit GRBL error codes and titles |
 | `$RST=$` | Restore settings to defaults |
 | `$RST=#` | Clear work coordinate offsets |
 | `$RST=*` | Factory reset Rabbit GRBL EEPROM |
@@ -197,6 +199,68 @@ Notes:
 - Soft-limit violations return an error but do not trigger an ALARM.
 
 ---
+## `$A` — List Alarm Codes
+
+Prints a list of all Rabbit GRBL alarm codes and their titles.
+
+Example response:
+
+```
+0: No alarm
+1: Hard limit
+2: Soft limit
+3: Abort during cycle
+4: Probe fail initial
+5: Probe fail contact
+6: Homing fail reset
+7: Homing fail door
+8: Homing fail pulloff
+9: Homing fail approach
+10: Spindle control
+```
+
+You can also query a specific alarm by number:
+
+```
+$A=1
+```
+
+Response:
+
+```
+1: Hard limit
+```
+
+---
+
+## `$E` — List Error Codes
+
+Prints a list of all Rabbit GRBL error codes and their titles.
+
+Example response:
+
+```
+0: No error
+1: Expected GCode command letter
+2: Bad GCode number format
+3: Invalid $ statement
+...
+```
+
+You can also query a specific error by number:
+
+```
+$E=8
+```
+
+Response:
+
+```
+8: Command requires idle state
+```
+
+---
+
 
 ## `$RST=$` — Restore Rabbit GRBL Settings
 Resets all `$$` settings to their compiled defaults.
