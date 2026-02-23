@@ -1,7 +1,7 @@
 G-Code commands define how a CNC machine moves and behaves.  
 RabbitGRBL follows the standard GRBL specification and executes commands deterministically.
 
-GRBL is a **modal controller**, meaning many commands remain active until replaced by another command in the same modal group.
+Rabbit GRBL is a **modal controller**, meaning many commands remain active until replaced by another command in the same modal group.
 
 ---
 
