@@ -12,7 +12,7 @@ When a new command from the same group is issued, it replaces the previous one.
 
 | Modal Group | Member Words | Default |
 |-------------|--------------|---------|
-| Motion Mode | [G0](#g0--rapid-positioning), [G1](#g1--linear-interpolation), [G2/G3](#g2--g3--circular-interpolation), [G38.2/G38.3/G38.4/G38.5](#g382--g383--g384--g385--probing-cycles), [G80](#g80--cancel-motion-mode) | G1 |
+| Motion Mode | [G0](#g0--rapid-positioning), [G1](#g1--linear-interpolation), [G2/G3](#g2--g3--circular-interpolation), [G38.2/G38.3/G38.4/G38.5](#g382--g383--g384--g385--probing-cycles), [G73](#g73--peck-drilling-chip-breaking), [G80](#g80--cancel-motion-mode), [G81](#g81--drilling-canned-cycle), [G83](#g83--peck-drilling-chip-removing) | G1 |
 | Plane Select | [G17/G18/G19](#g17--g18--g19--plane-select) | G17 |
 | Distance Mode | [G90/G91](#g90--g91--distance-mode) | G90 |
 | Arc IJK Distance Mode | [G91.1](#g911--arc-ijk-distance-mode) | G91.1 |
@@ -356,14 +356,156 @@ G0 X0 Y0    ; move to WCS 2 origin
 
 ---
 
+## G73 — Peck Drilling (Chip Breaking)
+
+G73 is a **chip-breaking** peck drilling canned cycle.  
+The tool drills in incremental steps (pecks), retracting slightly after each peck to break chips,
+but does **not** fully retract to the R plane between pecks.  
+A full retract to R is performed only at the end of the cycle.
+
+```gcode
+G81 X10 Y10 Z-15 R2 F100     ; first hole — defines Z, R, F
+G73 X10 Y10 Z-15 R2 Q3 F100  ; first hole — defines Z, R, Q, F
+G73 X30 Y10                   ; second hole at X30 Y10 — reuses Z, R, Q, F
+G73 X50 Y10                   ; third hole at X50 Y10
+G80                           ; cancel canned cycle
+```
+
+### Parameters
+
+| Word | Description | Required |
+|------|-------------|----------|
+| X, Y | Target hole position in the XY plane | Optional (modal repeat) |
+| Z | Final drilling depth | Required on first call |
+| R | Retract plane height (must be above Z) | Required on first call |
+| Q | Peck increment — depth of each step (positive, mm or inches) | Required on first call |
+| F | Feed rate | Required |
+| P | Dwell time at final depth in seconds (e.g. `P0.5` = 500 ms) | Optional |
+
+### Cycle Sequence (per hole)
+
+1. **Rapid** to target XY at current Z
+2. **Rapid** to R plane (if not already there)
+3. **Loop** until final depth Z is reached:
+   - **Feed** down by Q (clamped to Z on last peck)
+   - If final depth reached:
+     - Optional dwell (P)
+     - **Rapid** retract to R plane → cycle ends
+   - Otherwise:
+     - **Rapid** up to previous peck level (`current_depth + Q`)
+     - **Rapid** down slightly to `current_depth + 0.1 × Q` (chip-breaking retract)
+4. Tool ends at R plane
+
+### Modal Repeat
+
+Once active, G73 persists as the motion mode.  
+Subsequent blocks with only X/Y words repeat the cycle at the new position,
+reusing the stored Z, R, Q, P, and F values.
+
+Use [G80](#g80--cancel-motion-mode) to cancel the canned cycle.
+
+> ⚠️ R must be strictly above Z — if R ≤ Z an error occurs.  
+> Q must be greater than 0 — if Q ≤ 0 an error occurs.
+
+---
+
 ## G80 — Cancel Motion Mode
 
-Cancels the current motion mode.  
-No axis words are allowed when G80 is active.
+Cancels the current motion mode (including any active canned cycle).  
+No axis words are allowed when G80 is active.  
+All stored canned cycle parameters (Z, R, Q, P) are cleared.
 
 ```gcode
 G80
 ```
+
+---
+
+## G81 — Drilling Canned Cycle
+
+G81 is a **simple drilling** canned cycle.  
+The tool rapids to the target XY, feeds down to the drilling depth Z,
+then rapids back to the retract plane R.
+
+```gcode
+G81 X10 Y10 Z-15 R2 F100   ; first hole — defines Z, R, F
+G81 X30 Y10                 ; second hole at X30 Y10 — reuses Z, R, F
+G81 X50 Y10                 ; third hole at X50 Y10
+G80                         ; cancel canned cycle
+```
+
+### Parameters
+
+| Word | Description | Required |
+|------|-------------|----------|
+| X, Y | Target hole position in the XY plane | Optional (modal repeat) |
+| Z | Final drilling depth | Required on first call |
+| R | Retract plane height (must be above Z) | Required on first call |
+| F | Feed rate | Required |
+
+### Cycle Sequence (per hole)
+
+1. **Rapid** to target XY at current Z
+2. **Rapid** to R plane (if not already there)
+3. **Feed** to drilling depth Z
+4. **Rapid** retract to R plane
+
+### Modal Repeat
+
+Once active, G81 persists as the motion mode.  
+Subsequent blocks with only X/Y words repeat the cycle at the new position,
+reusing the stored Z, R, and F values.
+
+Use [G80](#g80--cancel-motion-mode) to cancel the canned cycle.
+
+> ⚠️ R must be strictly above Z — if R ≤ Z an error occurs.
+
+---
+
+## G83 — Peck Drilling (Chip Removing)
+
+G83 is a **full-retract** peck drilling canned cycle.  
+The tool drills in incremental steps (pecks), **fully retracting to the R plane** after each peck
+to clear chips before continuing.
+
+```gcode
+G83 X10 Y10 Z-15 R2 Q3 F100  ; first hole — defines Z, R, Q, F
+G83 X30 Y10                   ; second hole at X30 Y10 — reuses Z, R, Q, F
+G83 X50 Y10                   ; third hole at X50 Y10
+G80                           ; cancel canned cycle
+```
+
+### Parameters
+
+| Word | Description | Required |
+|------|-------------|----------|
+| X, Y | Target hole position in the XY plane | Optional (modal repeat) |
+| Z | Final drilling depth | Required on first call |
+| R | Retract plane height (must be above Z) | Required on first call |
+| Q | Peck increment — depth of each step (positive, mm or inches) | Required on first call |
+| F | Feed rate | Required |
+| P | Dwell time at final depth in seconds (e.g. `P0.5` = 500 ms) | Optional |
+
+### Cycle Sequence (per hole)
+
+1. **Rapid** to target XY at current Z
+2. **Rapid** to R plane (if not already there)
+3. **Loop** until final depth Z is reached:
+   - **Feed** down by Q (clamped to Z on last peck)
+   - **Rapid** retract to R plane (full chip-clearing retract)
+4. On the last peck only: optional dwell (P) before retracting
+5. Tool ends at R plane
+
+### Modal Repeat
+
+Once active, G83 persists as the motion mode.  
+Subsequent blocks with only X/Y words repeat the cycle at the new position,
+reusing the stored Z, R, Q, P, and F values.
+
+Use [G80](#g80--cancel-motion-mode) to cancel the canned cycle.
+
+> ⚠️ R must be strictly above Z — if R ≤ Z an error occurs.  
+> Q must be greater than 0 — if Q ≤ 0 an error occurs.
 
 ---
 
@@ -613,7 +755,7 @@ regardless of the order they appear in the line:
 | 16 | Set path control mode (G61) |
 | 17 | Set distance mode (G90/G91) |
 | 18 | Non-modal actions (G10/G28/G30/G92) |
-| 19 | Motion (G0/G1/G2/G3/G38.x) |
+| 19 | Motion (G0/G1/G2/G3/G38.x/G73/G81/G83) |
 | 20 | Program flow (M0/M2/M30) |
 
 ---
@@ -649,8 +791,9 @@ Where:
 - **G43** (table-based tool length offset) is not supported — use G43.1
 - **G90.1** (absolute arc IJK mode) is not supported — only incremental IJK (G91.1)
 - **G59.1, G59.2, G59.3** extended work coordinate systems are not supported
-- **Canned cycles** (G81–G89) are not supported
 - **Expression evaluation, variables, and macros** are not supported
+- **G73, G81, G83** support modal repeat — subsequent X/Y-only blocks reuse stored Z, R, Q, P values
+- Use **G80** to cancel any active canned cycle and clear all stored cycle parameters
 
 ---
 
@@ -658,7 +801,6 @@ Where:
 
 | Feature | Commands |
 |---------|----------|
-| Canned cycles | G81–G89 |
 | Cutter radius compensation | G41, G42 |
 | Table-based tool length offset | G43 |
 | Absolute arc IJK mode | G90.1 |
