@@ -26,7 +26,9 @@ There are many ESP32 development board variations available on the market. While
 - Manufacturer: **SourceRabbit**
 - Website: [https://www.sourcerabbit.com](https://www.sourcerabbit.com/Shop/pr-i-106-t-rabbit-board-4-axis.htm)
 
+<a href="https://www.sourcerabbit.com/Shop/pr-i-106-t-rabbit-board-4-axis.htm">
 <img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-Hardware/Rabbit-Board-4-Axis.png" width="500">
+</a>
 
 The **Rabbit Board 4-Axis** is a purpose-built CNC motion controller designed around the ESP32 architecture, engineered for stable and reliable operation inside real CNC control boxes.
 
