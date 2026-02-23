@@ -26,8 +26,8 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | `$X` | Kill alarm lock |
 | `$H` | Run homing cycle |
 | `$J=line` | Execute jog command |
-| `$A` | List all Rabbit GRBL alarm codes and titles |
-| `$E` | List all Rabbit GRBL error codes and titles |
+| `$A` & `$A=id` | List all Rabbit GRBL alarm codes and titles |
+| `$E` & `$E=id` | List all Rabbit GRBL error codes and titles |
 | `$RST=$` | Restore settings to defaults |
 | `$RST=#` | Clear work coordinate offsets |
 | `$RST=*` | Factory reset Rabbit GRBL EEPROM |
