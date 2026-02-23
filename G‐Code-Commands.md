@@ -1,5 +1,3 @@
-# G-Code Reference — RabbitGRBL
-
 G-Code commands define how a CNC machine moves and behaves.  
 RabbitGRBL follows the standard GRBL specification and executes commands deterministically.
 
