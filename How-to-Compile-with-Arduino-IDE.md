@@ -10,6 +10,8 @@ This guide explains the correct and official way to install **Espressif ESP32 bo
 
 Rabbit GRBL requires: **ESP32 Boards package version 2.0.0**
 
+![ESP32 Boards Version](https://github.com/SourceRabbit/GRBL_ESP32/blob/main/Images/Wiki-Images/How-to-Compile/Esp32-Arduino-Boards-v2.0.0.png?raw=true)
+
 Other versions (older or newer) are **NOT supported** and may cause:
 - Compilation errors
 - Missing libraries
@@ -69,4 +71,4 @@ Wait until installation completes.
 
 Use the board and settings of the following image and then click the "Upload" button on the IDE.
 
-![Board Settings](https://github.com/SourceRabbit/GRBL_ESP32/blob/main/Images/IDE_Board.png?raw=true)
+![Board Settings](https://github.com/SourceRabbit/GRBL_ESP32/blob/main/Images/Wiki-Images/How-to-Compile/IDE_Board.png?raw=true)
