@@ -5,7 +5,7 @@ Rabbit GRBL is a modern, extended implementation of the original GRBL firmware, 
 Built for the ESP32's higher processing power, Rabbit GRBL provides:
 
 - **Full GRBL v1.1 compatibility**  
-  Every `$` system command, real-time command, G-code mode, and status report format follows the official GRBL specification.
+  Every `$` system command, real-time command, G-code mode, and status report format follows the official GRBL v1.1 specification.
 
 - **6-Axis Motion Support**  
   Unlike classic GRBL (limited to 3 axes), Rabbit GRBL can control **X, Y, Z, A, B, and C axes**, enabling robotics, multi-axis CNC routers, pick-and-place systems, and automated mechanisms.
