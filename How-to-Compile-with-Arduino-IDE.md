@@ -92,13 +92,6 @@ Use the board settings recommended by the Rabbit GRBL documentation.
 
 ## Step 4 -- Compile & Upload
 
+Use the board and settings of the following image and then click the "Upload" button on the IDE.
+
 ![Board Settings](https://github.com/SourceRabbit/GRBL_ESP32/blob/main/Images/IDE_Board.png?raw=true)
-
-
-1.  Connect your ESP32 board via USB.
-
-2.  Select the correct **COM Port** from:
-
-        Tools → Port
-
-3.  Click **Upload**
