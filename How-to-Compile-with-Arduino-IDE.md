@@ -65,30 +65,7 @@ Wait until installation completes.
 
 ---
 
-## Step 3 -- Select the Correct Board
-
-1.  Go to:
-
-        Tools → Board
-
-2.  Select the appropriate ESP32 board (for example):
-
-    - ESP32 Dev Module  
-    - DOIT ESP32 DEVKIT V1  
-    - or the specific ESP32 board used by your hardware  
-
-3.  Configure the required board settings:
-
-    - Flash Size  
-    - Partition Scheme  
-    - Upload Speed  
-    - CPU Frequency  
-
-Use the board settings recommended by the Rabbit GRBL documentation.
-
----
-
-## Step 4 -- Compile & Upload
+## Step 3 -- Compile & Upload
 
 Use the board and settings of the following image and then click the "Upload" button on the IDE.
 
