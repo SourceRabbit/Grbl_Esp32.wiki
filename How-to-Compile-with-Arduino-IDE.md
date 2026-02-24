@@ -6,11 +6,9 @@ This guide explains the correct and official way to install **Espressif ESP32 bo
 
 ---
 
-# ⚠ REQUIRED VERSION
+## ⚠ REQUIRED VERSION
 
-Rabbit GRBL requires:
-
-## **ESP32 Boards package version 2.0.0**
+Rabbit GRBL requires: **ESP32 Boards package version 2.0.0**
 
 Other versions (older or newer) are **NOT supported** and may cause:
 - Compilation errors
