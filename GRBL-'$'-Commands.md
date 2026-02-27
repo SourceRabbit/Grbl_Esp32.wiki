@@ -13,11 +13,13 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 
 # Summary of `$` Commands
 
-# Summary of `$` Commands
-
 | Command | Description |
 |---------|-------------|
 | [`$$`](#-view-rabbit-grbl-settings) | View all Rabbit GRBL settings |
+| [`$+`](#-view-extended-settings) | View all Rabbit GRBL extended settings |
+| [`$L`](#l--list-grbl-setting-names) | List all GRBL setting names |
+| [`$S`](#s--list-all-settings) | List all settings (GRBL + Extended) |
+| [`$SC`](#sc--list-changed-settings) | List only settings that differ from their default values |
 | [`$x=val`](#xval--write-setting) | Change a Rabbit GRBL setting |
 | [`$#`](#-view-g-code-parameters) | View G-code parameters (offsets, probe data) |
 | [`$G`](#g--view-parser-state) | View G-code parser modal state |
@@ -26,13 +28,18 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | [`$Nx=line`](#nxline--save-startup-block) | Save a startup block |
 | [`$C`](#c--check-g-code-mode) | Check G-code mode (no movement) |
 | [`$X`](#x--kill-alarm-lock) | Kill alarm lock |
-| [`$H`](#h--run-homing-cycle) | Run homing cycle |
+| [`$H`](#h--run-homing-cycle) | Run homing cycle (all axes) |
+| [`$HX` `$HY` `$HZ` `$HA` `$HB` `$HC`](#hx-hy-hz-ha-hb-hc--single-axis-homing) | Home a single axis |
 | [`$J=line`](#jline--jog-mode) | Execute jog command |
 | [`$A` & `$A=id`](#a--list-alarm-codes) | List all Rabbit GRBL alarm codes and titles |
 | [`$E` & `$E=id`](#e--list-error-codes) | List all Rabbit GRBL error codes and titles |
+| [`$MD`](#md--disable-motors) | Disable stepper motors |
+| [`$CMD`](#cmd--list-all--commands) | List all registered `$` commands |
+| [`$V`](#v--nvs-storage-stats) | View NVS (EEPROM) storage statistics |
 | [`$RST=$`](#rst--restore-rabbit-grbl-settings) | Restore settings to defaults |
 | [`$RST=#`](#rst--clear-offsets) | Clear work coordinate offsets |
 | [`$RST=*`](#rst--full-eeprom-reset) | Factory reset Rabbit GRBL EEPROM |
+| [`$NVX`](#nvx--erase-nvs-partition) | Erase the entire NVS partition |
 | [`$SLP`](#slp--sleep-mode) | Enter sleep mode |
 
 ---
@@ -40,10 +47,45 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 # Detailed Command Descriptions
 
 ## `$$` — View Rabbit GRBL Settings
-Prints all configuration settings (steps/mm, max rate, acceleration, limits, etc.).  
-Values are stored in EEPROM and persist across power cycles.
+Prints all standard GRBL configuration settings (steps/mm, max rate, acceleration, limits, etc.).  
+Values are stored in NVS (non-volatile storage) and persist across power cycles.
 
 See [Rabbit GRBL Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/Rabbit-GRBL-Settings) for more details.
+
+---
+
+## `$+` — View Extended Settings
+Prints all **Rabbit GRBL extended settings** — configuration options that go beyond the standard GRBL setting set.  
+These include Rabbit GRBL-specific parameters such as spindle delays, stepper enable delays, and other advanced options.
+
+Like standard settings, extended settings are stored in NVS and persist across power cycles.
+
+---
+
+## `$L` — List GRBL Setting Names
+Prints the **named path** of every standard GRBL setting.  
+This is useful for identifying the human-readable name of a setting alongside its numeric index.
+
+Example response:
+```
+$0 =Stepper/Pulse
+$1 =Stepper/IdleDelay
+$2 =Stepper/StepInvert
+...
+```
+
+---
+
+## `$S` — List All Settings
+Prints **all settings** — both standard GRBL settings and Rabbit GRBL extended settings — in a single combined list.
+
+This is equivalent to running `$$` and `$+` together.
+
+---
+
+## `$SC` — List Changed Settings
+Prints only the settings whose current value **differs from their compiled default**.  
+This is useful for auditing your configuration and quickly identifying what has been customized.
 
 ---
 
@@ -92,10 +134,11 @@ Example:
 Prints firmware version and optional custom identifier.
 
 When sent to the controller, it responds with structured status lines such as:
-```text
+```
 [VER:1.1h.20260222]
 [OPT:MPH]
 ```
+
 ### Description
 
 - **`[VER:1.1h.20260222]`**  
@@ -106,12 +149,11 @@ When sent to the controller, it responds with structured status lines such as:
 
 ### Why It Matters
 
-G-code senders use the `VER` string to determine how the controller’s **Status Report** should be parsed.
+G-code senders use the `VER` string to determine how the controller's **Status Report** should be parsed.
 
 Rabbit GRBL reports `VER:1.1h` because its Status Report message format is **100% compatible with the GRBL 1.1h Status Report structure**.  
 
 This ensures that G-code senders designed for GRBL 1.1h can correctly interpret and parse the status messages returned by Rabbit GRBL.
-
 
 ---
 
@@ -185,6 +227,25 @@ A common and safe practice is to move the XY axes toward the center of the works
 
 ---
 
+## `$HX` `$HY` `$HZ` `$HA` `$HB` `$HC` — Single Axis Homing
+
+When `HOMING_SINGLE_AXIS_COMMANDS` is enabled at compile time, Rabbit GRBL registers individual homing commands for each axis.
+
+| Command | Description |
+|---------|-------------|
+| `$HX` | Home the X axis only |
+| `$HY` | Home the Y axis only |
+| `$HZ` | Home the Z axis only |
+| `$HA` | Home the A axis only |
+| `$HB` | Home the B axis only |
+| `$HC` | Home the C axis only |
+
+These commands are useful when you need to re-home a single axis without running a full homing cycle. Each command obeys the same homing rules (feed rate, pull-off, direction) as the full `$H` cycle.
+
+> **Note:** Single-axis homing commands do **not** execute startup lines after completion. Startup lines only run after a full `$H` (all axes) cycle.
+
+---
+
 ## `$J=line` — Jog Mode
 Executes a real-time jog movement.
 
@@ -197,10 +258,11 @@ $J=G91 X5 F200
 Notes:
 
 - Jog commands do **not** modify modal state.
-- Can be cancelled with the [Jog Cancel](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands#0x85--jog-cancel) real-time commands.
+- Can be cancelled with the [Jog Cancel](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands#0x85--jog-cancel) real-time command.
 - Soft-limit violations return an error but do not trigger an ALARM.
 
 ---
+
 ## `$A` — List Alarm Codes
 
 Prints a list of all Rabbit GRBL alarm codes and their titles.
@@ -263,6 +325,55 @@ Response:
 
 ---
 
+## `$MD` — Disable Motors
+
+De-energizes one or more stepper motor drivers immediately.
+
+**Usage:**
+
+| Command | Effect |
+|---------|--------|
+| `$MD` | Disable **all** axes |
+| `$MD=XY` | Disable only the X and Y axes |
+| `$MD=Z` | Disable only the Z axis |
+| `$MD=XYZ` | Disable X, Y, and Z axes |
+
+Axis names are case-insensitive. Valid axis letters are `X`, `Y`, `Z`, `A`, `B`, `C`.
+
+> **Note:** After disabling motors, the machine position is no longer guaranteed. A homing cycle or careful manual repositioning is recommended before resuming work.
+
+---
+
+## `$CMD` — List All `$` Commands
+
+Prints a complete list of all registered `$` commands, including their names and descriptions.
+
+This is useful for discovering all available commands at runtime, especially on custom builds where optional commands (such as single-axis homing) may or may not be enabled.
+
+Example response:
+```
+$ =Help
+$I =BuildInfo
+$J =Jog
+$$ =GrblSettings/List
+$+ =ExtendedSettings/List
+...
+```
+
+---
+
+## `$V` — NVS Storage Stats
+
+Prints NVS (Non-Volatile Storage) partition usage statistics.
+
+Example response:
+```
+[MSG: NVS Used: 12 Free: 488 Total: 500]
+```
+
+This is useful for diagnosing storage issues on the ESP32, especially after many setting changes or if the controller behaves unexpectedly after a power cycle.
+
+---
 
 ## `$RST=$` — Restore Rabbit GRBL Settings
 Resets all `$$` settings to their compiled defaults.
@@ -272,6 +383,18 @@ Clears all `$#` coordinate offsets (G54–G59, G28, G30, G92, TLO, PRB).
 
 ## `$RST=*` — Full EEPROM Reset
 Clears all settings, offsets, startup lines, and the build info string.
+
+---
+
+## `$NVX` — Erase NVS Partition
+
+⚠️ **DANGER — Irreversible operation.**
+
+Completely erases the ESP32 NVS (Non-Volatile Storage) partition. This removes **all** stored data, including settings, coordinate offsets, startup lines, and any other persisted values.
+
+This is a lower-level operation than `$RST=*`. Use this only as a last resort, for example when the NVS partition is corrupted and the controller fails to boot or behave correctly.
+
+After executing `$NVX`, the controller must be reset. On next boot, all settings will revert to their compiled defaults.
 
 ---
 
