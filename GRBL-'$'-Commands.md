@@ -324,17 +324,17 @@ Response:
 
 ## `$CMD` — List All `$` Commands
 
-Prints a complete list of all registered `$` commands, including their names and descriptions.
+Prints a complete list of all registered `$` commands, including their descriptions.
 
 This is useful for discovering all available commands at runtime, especially on custom builds where optional commands (such as single-axis homing) may or may not be enabled.
 
 Example response:
 ```
-$ =Help
-$I =BuildInfo
-$J =Jog
-$$ =GrblSettings/List
-$+ =ExtendedSettings/List
+$ = Help
+$I = Build Info
+$J = Jog Command
+$$ = Report Settings
+$+ = Report Extended Settings
 ...
 ```
 
