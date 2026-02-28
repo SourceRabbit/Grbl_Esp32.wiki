@@ -33,7 +33,6 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | [`$J=line`](#jline--jog-mode) | Execute jog command |
 | [`$A` & `$A=id`](#a--list-alarm-codes) | List all Rabbit GRBL alarm codes and titles |
 | [`$E` & `$E=id`](#e--list-error-codes) | List all Rabbit GRBL error codes and titles |
-| [`$MD`](#md--disable-motors) | Disable stepper motors |
 | [`$CMD`](#cmd--list-all--commands) | List all registered `$` commands |
 | [`$V`](#v--nvs-storage-stats) | View NVS (EEPROM) storage statistics |
 | [`$RST=$`](#rst--restore-rabbit-grbl-settings) | Restore settings to defaults |
@@ -322,27 +321,6 @@ Response:
 ```
 8: Command requires idle state
 ```
-
----
-
-## `$MD` — Disable Motors
-
-De-energizes one or more stepper motor drivers immediately.
-
-**Usage:**
-
-| Command | Effect |
-|---------|--------|
-| `$MD` | Disable **all** axes |
-| `$MD=XY` | Disable only the X and Y axes |
-| `$MD=Z` | Disable only the Z axis |
-| `$MD=XYZ` | Disable X, Y, and Z axes |
-
-Axis names are case-insensitive. Valid axis letters are `X`, `Y`, `Z`, `A`, `B`, `C`.
-
-> **Note:** After disabling motors, the machine position is no longer guaranteed. A homing cycle or careful manual repositioning is recommended before resuming work.
-
----
 
 ## `$CMD` — List All `$` Commands
 
