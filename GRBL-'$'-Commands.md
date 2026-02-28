@@ -359,7 +359,7 @@ Resets all `$$` settings to their compiled defaults.
 ## `$RST=#` — Clear Offsets
 Clears all `$#` coordinate offsets (G54–G59, G28, G30, G92, TLO, PRB).
 
-## `$RST=*` — Full EEPROM Reset
+## `$RST=*` — Full NVS Reset
 Clears all settings, offsets, startup lines, and the build info string.
 
 ---
