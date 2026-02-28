@@ -25,7 +25,7 @@ When a new command from the same group is issued, it replaces the previous one.
 | Program Mode | [M0](#m0--program-pause), [M1](#m0--program-pause), [M2/M30](#m2--m30--program-end) | — |
 | Spindle State | [M3/M4/M5](#m3--m4--m5--spindle-state) | M5 |
 | Coolant State | [M7/M8/M9](#m7--m8--m9--coolant-state) | M9 |
-| Tool Change | [M6](#m6--tool-change) | — |
+| Tool Change | [M6](#m6--tool-change), [M61](#m61--set-current-tool) | — |
 | User I/O Control | M62, M63, M64, M65, M67, M68<br>[(See User I/O Commands Page)](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands) | — |
 
 ---
@@ -659,6 +659,62 @@ T2 M6
 - `T` → Tool number (0–255)
 - Executes the user-defined tool change routine if `USE_TOOL_CHANGE` is enabled
 - Tool number is tracked but not automatically applied
+
+---
+
+## M61 — Set Current Tool
+
+Sets the current tool number **without performing a physical tool change**.  
+Use this command when the tool is already in the spindle and only the firmware's
+internal tool state needs to be updated.
+
+```gcode
+M61 Q2
+```
+
+### Parameters
+
+| Word | Description | Range | Required |
+|------|-------------|-------|----------|
+| `Q` | Tool number to set as current | 0 – 255 | ✅ Yes |
+
+### Examples
+
+```gcode
+M61 Q0    ; set tool 0 as current (no physical change)
+M61 Q3    ; set tool 3 as current (no physical change)
+M61 Q12   ; set tool 12 as current (no physical change)
+```
+
+### Behavior
+
+- Updates the internal tool state to the specified `Q` value
+- **No physical movement** is performed
+- **No tool change routine** is triggered (unlike [M6](#m6--tool-change))
+- After execution, the firmware sends a confirmation message to the host:
+  ```
+  [MSG:Info: Tool <n>]
+  ```
+
+### Errors
+
+| Condition | Error |
+|-----------|-------|
+| `Q` word is missing | `GcodeValueWordMissing` |
+| `Q` value is negative or greater than 255 | `GcodeMaxValueExceeded` |
+
+### Difference Between M6 and M61
+
+| Command | Description |
+|---------|-------------|
+| `T2 M6` | Executes a **physical tool change** routine and updates the tool number |
+| `M61 Q2` | **Only updates** the internal tool number — no physical action, no routine triggered |
+
+### Use Cases
+
+- **After a manual tool change** — when the operator has already swapped the tool and only needs to inform the firmware
+- **After a machine restart** — to restore the correct tool state without re-running the tool change routine
+- **When resuming a program** — to synchronize the firmware tool state with the actual tool in the spindle
 
 ---
 
