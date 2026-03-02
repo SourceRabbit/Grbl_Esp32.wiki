@@ -21,7 +21,7 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | [`$S`](#s--list-all-settings) | List all settings (GRBL + Extended) |
 | [`$SC`](#sc--list-changed-settings) | List only settings that differ from their default values |
 | [`$x=val`](#xval--write-setting) | Change a Rabbit GRBL setting |
-| [`$#`](#-view-g-code-parameters) | View G-code parameters (offsets, probe data) |
+| [`$#`](#--view-g-code-parameters) | View G-code parameters (offsets, probe data) |
 | [`$G`](#g--view-parser-state) | View G-code parser modal state |
 | [`$I`](#i--view-build-info) | View build info string |
 | [`$N`](#n--view-startup-blocks) | View startup blocks |
