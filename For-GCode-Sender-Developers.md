@@ -22,9 +22,9 @@ Format:
 - `[ALARMCODE:<code>|<message>|<description>]`
 
 Example:
-- `[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt. Re-homing is highly recommended.]`
-- `[ALARMCODE:2|Soft limit|Soft limit alarm. G-code motion target exceeds machine travel. Machine position retained. Alarm may be safely unlocked.]`
-- `[ALARMCODE:3|Abort during cycle|Reset while in motion. Machine position is likely lost due to sudden halt. Re-homing is highly recommended.]`
+- `[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt.]`
+- `[ALARMCODE:2|Soft limit|Soft limit alarm. G-code motion target exceeds machine travel. Machine position retained.]`
+- `[ALARMCODE:3|Abort during cycle|Reset while in motion. Machine position is likely lost due to sudden halt.]`
 - `...`
 
 ### Error codes (`$EE`)
