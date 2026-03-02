@@ -8,7 +8,7 @@ For the best compatibility, stability, and full feature support, we recommend us
 
 ### Focus – [Windows, Mac, Linux]
 
-![Focus Screenshot](https://cdn.sourcerabbit.com/Data/FluidNCWiki/Focus.png)
+![Focus Screenshot](https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-GCode-Senders/SourceRabbit-Focus.png)
 
 **Download from:** [https://www.sourcerabbit.com](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm ) 
 
