@@ -340,7 +340,7 @@ Prints NVS (Non-Volatile Storage) partition usage statistics.
 
 Example response:
 ```
-[MSG: NVS Used: 12 Free: 488 Total: 500]
+[MSG:NVS Used: 12 Free: 488 Total: 500]
 ```
 
 This is useful for diagnosing storage issues on the ESP32, especially after many setting changes or if the controller behaves unexpectedly after a power cycle.
