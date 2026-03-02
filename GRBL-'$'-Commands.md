@@ -31,8 +31,8 @@ Rabbit GRBL will respond with a help list of all `$` commands.
 | [`$H`](#h--run-homing-cycle) | Run homing cycle (all axes) |
 | [`$HX` `$HY` `$HZ` `$HA` `$HB` `$HC`](#hx-hy-hz-ha-hb-hc--single-axis-homing) | Home a single axis |
 | [`$J=line`](#jline--jog-mode) | Execute jog command |
-| [`$A` & `$A=id`](#a--list-alarm-codes) | List all Rabbit GRBL alarm codes and titles |
-| [`$E` & `$E=id`](#e--list-error-codes) | List all Rabbit GRBL error codes and titles |
+| [`$EA` & `$EA=id`](#ea--list-alarm-codes) | List all Rabbit GRBL alarm codes and titles |
+| [`$EE` & `$EE=id`](#ee--list-error-codes) | List all Rabbit GRBL error codes and titles |
 | [`$CMD`](#cmd--list-all--commands) | List all registered `$` commands |
 | [`$V`](#v--nvs-storage-stats) | View NVS (EEPROM) storage statistics |
 | [`$RST=$`](#rst--restore-rabbit-grbl-settings) | Restore settings to defaults |
@@ -262,65 +262,59 @@ Notes:
 
 ---
 
-## `$A` — List Alarm Codes
+## `$EA` — List Alarm Codes
 
-Prints a list of all Rabbit GRBL alarm codes and their titles.
+Prints a list of all Rabbit GRBL alarm codes, their titles and descriptions.
 
 Example response:
 
 ```
-0: No alarm
-1: Hard limit
-2: Soft limit
-3: Abort during cycle
-4: Probe fail initial
-5: Probe fail contact
-6: Homing fail reset
-7: Homing fail door
-8: Homing fail pulloff
-9: Homing fail approach
-10: Spindle control
+[ALARMCODE:0|No alarm|No alarm has been triggered.]
+[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt. Re-homing is highly recommended.]
+[ALARMCODE:2|Soft limit|Soft limit alarm. G-code motion target exceeds machine travel. Machine position retained. Alarm may be safely unlocked.]
+...
 ```
 
 You can also query a specific alarm by number:
 
 ```
-$A=1
+$EA=1
 ```
 
 Response:
 
 ```
-1: Hard limit
+[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt. Re-homing is highly recommended.]
 ```
 
 ---
 
-## `$E` — List Error Codes
+## `$EE` — List Error Codes
 
-Prints a list of all Rabbit GRBL error codes and their titles.
+Prints a list of all Rabbit GRBL error codes, their titles and descriptions.
 
 Example response:
 
 ```
-0: No error
-1: Expected GCode command letter
-2: Bad GCode number format
-3: Invalid $ statement
+[ERRORCODE:0|No error|No error.]
+[ERRORCODE:1|Expected command letter|G-code words consist of a letter and a value. Letter was not found.]
+[ERRORCODE:2|Bad number format|Missing the expected G-code word value or numeric value format is not valid.]
 ...
 ```
 
 You can also query a specific error by number:
 
 ```
-$E=8
+$EE=8
 ```
 
 Response:
 
 ```
-8: Command requires idle state
+[ERRORCODE:8|Command requires idle state|Grbl '$' command cannot be used unless Grbl is IDLE. Ensure no motions are active and try again.]
 ```
+
+---
 
 ## `$CMD` — List All `$` Commands
 
@@ -356,8 +350,12 @@ This is useful for diagnosing storage issues on the ESP32, especially after many
 ## `$RST=$` — Restore Rabbit GRBL Settings
 Resets all `$$` settings to their compiled defaults.
 
+---
+
 ## `$RST=#` — Clear Offsets
 Clears all `$#` coordinate offsets (G54–G59, G28, G30, G92, TLO, PRB).
+
+---
 
 ## `$RST=*` — Full NVS Reset
 Clears all settings, offsets, startup lines, and the build info string.
