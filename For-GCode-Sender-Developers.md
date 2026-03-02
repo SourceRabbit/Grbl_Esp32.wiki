@@ -10,6 +10,21 @@ This is **not** the case with **Rabbit GRBL**. Due to **ESP32 USB/serial behavio
 
 To bring the controller into a known state and to receive the **welcome message**, the sender **must** issue a **Soft Reset** (byte 18) after connecting (optionally followed by `?` to synchronize/confirm the current status).
 
+The welcome message format is:
+```text
+Rabbit GRBL vX.X.x Build yyyymmdd
+```
+### Example
+```text
+Rabbit GRBL v1.5.8 Build 20260302
+```
+### Message Breakdown
+| Part | Meaning |
+|------|---------|
+| Rabbit GRBL | Firmware name |
+| v1.5.8 | Firmware version |
+| Build 20260302 | Build date in format YYYYMMDD |
+
 ## Diagnostics List (`$EA` / `$EE`)
 
 Alarm and error code sets (including translations/messages) can be fetched directly from the controller, removing the need for external files that must be kept in sync with firmware versions. Since Rabbit GRBL may evolve and include controller-specific extensions, relying on static sender-side files can easily get out of date.
