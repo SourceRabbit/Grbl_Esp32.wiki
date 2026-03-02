@@ -40,7 +40,7 @@ The PCB layout follows CNC best practices, separating power and signal sections 
 
 ---
 
-## ESPDuino 32 with Protoneer CNC Shield v3.0
+## EspDuino-32 with Protoneer CNC Shield v3.0
 
 <img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-Hardware/ESPDuino32-protoneer-v3-cnc-shield.png" width="500">
 
