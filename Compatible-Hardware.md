@@ -38,17 +38,17 @@ Field inputs such as limit switches and probe are opto-isolated, protecting the 
 
 The PCB layout follows CNC best practices, separating power and signal sections and maintaining clean grounding for improved stability and long-term reliability.
 
-### Key Features
+---
 
-- 4-Axis motion control architecture (X, Y, Z, A)
-- Opto-isolated inputs for enhanced noise immunity
-- Reverse polarity protection on power input
-- Bulk and local decoupling capacitors for stable voltage rails
-- Dedicated programming / boot circuit
-- Reset control circuitry
-- Structured output banks for automation and peripherals
-- Clearly defined VIN / regulated rails / GND domains
-- Industrial-oriented PCB layout for reliable CNC operation
+## ESPDuino 32 with Protoneer CNC Shield v3.0
 
-The Rabbit Board 4-Axis is designed as a stable and production-ready hardware foundation for Rabbit GRBL systems, suitable for demanding CNC applications.
+<img src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-Hardware/ESPDuino32-protoneer-v3-cnc-shield.png" width="500">
+
+The Protoneer CNC Shield v3.0 can be used together with the ESPDuino-32 board when running Rabbit GRBL firmware. Rabbit GRBL includes a dedicated pin configuration for this hardware combination, allowing direct compatibility with the standard layout of the Protoneer CNC Shield v3.0.
+
+By using the corresponding pin definition file inside the Rabbit GRBL source code, the shield operates according to its standard STEP/DIR architecture and supports limit switches, probe input and spindle control as defined by the board layout.
+
+> ⚠️ **Notice**
+>
+> In order to make it work you need to modify the Protoneer V3.0 CNC Shield and remove the end stop resistor R1, as this causes the ESP32 to enter an endless reset loop which prevents it from booting up. Simply removing the resistor fixes this issue.
 
