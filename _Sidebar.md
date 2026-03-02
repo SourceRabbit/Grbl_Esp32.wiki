@@ -21,8 +21,6 @@
 ### Interface
 * [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
 * [Welcome Message](https://github.com/SourceRabbit/RabbitGRBL/wiki/Welcome-Message)
-* [Alarm Messages](https://github.com/SourceRabbit/RabbitGRBL/wiki/Alarm-Messages)
-* [Error Messages](https://github.com/SourceRabbit/RabbitGRBL/wiki/Error-Messages)
 
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
