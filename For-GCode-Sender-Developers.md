@@ -1,4 +1,4 @@
-This page targets developers building G-code sender software (desktop, web, mobile, embedded) that communicates with **Rabbit GRBL**.
+This page targets developers and AI assistants building G-Code Sender Software (desktop, web, mobile, embedded) that communicates with **Rabbit GRBL**.
 
 Rabbit GRBL is designed to remain **100% backward compatible with GRBL v1.1h (AVR)** command set and to work with **standard GRBL senders**, while providing deterministic performance on ESP32.
 
