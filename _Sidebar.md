@@ -18,10 +18,6 @@
 * [Real Time Commands](https://github.com/SourceRabbit/RabbitGRBL/wiki/Real-Time-Commands)
 * [User I/O Commands M62, M63, M64, M65, M67, M68](https://github.com/SourceRabbit/RabbitGRBL/wiki/User-I-O-Commands)
 
-### Interface
-* [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
-* [Welcome Message](https://github.com/SourceRabbit/RabbitGRBL/wiki/Welcome-Message)
-
 ### Advanced Features
 * [Backlash Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
 * [Axis Cloning](https://github.com/SourceRabbit/RabbitGRBL/wiki/Axis-Cloning)
@@ -30,3 +26,6 @@
 * [For GCode Sender Developers](https://github.com/SourceRabbit/RabbitGRBL/wiki/For-GCode-Sender-Developers)
 * [Source Code Structure](https://github.com/SourceRabbit/RabbitGRBL/wiki/Source-Code-Structure)
 
+### Interface
+* [Communication Protocol](https://github.com/SourceRabbit/RabbitGRBL/wiki/Communication-Protocol)
+* [Welcome Message](https://github.com/SourceRabbit/RabbitGRBL/wiki/Welcome-Message)
