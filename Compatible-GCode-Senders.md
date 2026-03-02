@@ -8,7 +8,8 @@ For the best compatibility, stability, and full feature support, we recommend us
 
 ### Focus – [Windows, Mac, Linux]
 
-![Focus Screenshot](https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-GCode-Senders/SourceRabbit-Focus.png)
+<a href="https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm"><img alt="SourceRabbit Focus" title ="SourceRabbit Focus" src="https://github.com/SourceRabbit/RabbitGRBL/blob/main/Images/Wiki-Images/Compatible-GCode-Senders/SourceRabbit-Focus.png"> </a>
+
 
 **Download from:** [https://www.sourcerabbit.com](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm ) 
 
