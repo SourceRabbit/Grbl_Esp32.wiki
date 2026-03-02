@@ -23,10 +23,12 @@ Format:
 - `[ALARMCODE:<code>|<message>|<description>]`
 
 Example:
-- `[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt.]`
-- `[ALARMCODE:2|Soft limit|Soft limit alarm. G-code motion target exceeds machine travel. Machine position retained.]`
-- `[ALARMCODE:3|Abort during cycle|Reset while in motion. Machine position is likely lost due to sudden halt.]`
-- `...`
+```
+[ALARMCODE:0|No alarm|No alarm has been triggered.]
+[ALARMCODE:1|Hard limit|Hard limit has been triggered. Machine position is likely lost due to sudden halt. Re-homing is highly recommended.]
+[ALARMCODE:2|Soft limit|Soft limit alarm. G-code motion target exceeds machine travel. Machine position retained. Alarm may be safely unlocked.]
+...
+```
 
 ### Error codes (`$EE`)
 
@@ -36,8 +38,10 @@ Format:
 - `[ERRORCODE:<code>|<message>|<description>]`
 
 Example:
-- `[ERRORCODE:1|Expected command letter|G-code words consist of a letter and a value. Letter was not found.]`
-- `[ERRORCODE:2|Bad number format|Missing the expected G-code word value or numeric value format is not valid.]`
-- `[ERRORCODE:3|Invalid statement|Grbl '$' system command was not recognized or supported.]`
-- `...`
+```
+[ERRORCODE:0|No error|No error.]
+[ERRORCODE:1|Expected command letter|G-code words consist of a letter and a value. Letter was not found.]
+[ERRORCODE:2|Bad number format|Missing the expected G-code word value or numeric value format is not valid.]
+...
+```
 
