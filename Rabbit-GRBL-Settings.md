@@ -1,4 +1,4 @@
-Settings are options that affect the behavior of Rabbit Grbl. They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles. 
+Settings are options that affect the behavior of Rabbit GRBL. They maintain their values when power is off, so when you change a value, the new value persists across reboots and power cycles.
 
 You can change any setting at any time by sending:
 ```
@@ -14,7 +14,7 @@ $100=250.000
 Settings are stored in non-volatile memory, meaning their values are preserved even when power is turned off. 
 Any change you make will persist across reboots and power cycles.
 
-To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit GRBL should respond with a list of the current system settings, as shown in the table below. 
+To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit GRBL should respond with a list of the current system settings, as shown in the table below.
 
 | Settings and sample values | Description |
 | --- | --- |
@@ -54,6 +54,9 @@ To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit G
 | $55=0        | [Axis homing order of the 6th homing sequence step](#50-51-52-53-54-and-55---axis-homing-order-mask)|
 | $60=0.0      | [Flood Coolant start delay in seconds](#60---flood-coolant-start-delay-in-seconds)|
 | $61=0.0      | [Mist Coolant start delay in seconds](#61---mist-coolant-start-delay-in-seconds)|
+| $73=0        | [WiFi Mode](#73---wifi-mode)                                        |
+| $74=         | [WiFi SSID](#74---wifi-ssid)                                        |
+| $75=         | [WiFi Password](#75---wifi-password)                                |
 | $100=250.000 | [X steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $101=250.000 | [Y steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
 | $102=250.000 | [Z steps/mm](#100-101-102-103-104-and-105--xyzabc-stepsmm)          |
@@ -85,6 +88,7 @@ To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit G
 | $184=0.000 | [B Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
 | $185=0.000 | [C Axis Backlash, mm](#180-181-182-183-184-and-185-xyzabc-backlash-mm-or-degrees)|
 
+---
 
 ### $0 – Step pulse, microseconds
 
@@ -157,9 +161,9 @@ This setting determines what Grbl real-time data it reports back to the user whe
 
 By default, the new report implementation in Grbl v1.1+ will include just about everything in the standard status report. A lot of the data is hidden and will appear only if it changes. This increases efficiency dramatically over of the old report style and allows you to get faster updates and still get more data about your machine. The interface documentation outlines how it works and most of it applies only to GUI developers or the curious.
 
-To keep things simple and consistent, Grbl v1.1 has only two reporting options. These are primarily here just for users and developers to help set things up. 
+To keep things simple and consistent, Grbl v1.1 has only two reporting options. These are primarily here just for users and developers to help set things up.
 
-- Position type may be specified to show either machine position (`MPos:`)  or work position (`WPos:`), but no longer both at the same time. Enabling work position is useful in certain scenarios when Grbl is being directly interacted with through a serial terminal, but _machine position reporting should be used by default._ 
+- Position type may be specified to show either machine position (`MPos:`)  or work position (`WPos:`), but no longer both at the same time. Enabling work position is useful in certain scenarios when Grbl is being directly interacted with through a serial terminal, but _machine position reporting should be used by default._
 - Usage data of Grbl's planner and serial RX buffers may be enabled. This shows the number of blocks or bytes available in the respective buffers. This is generally used to helps determine how Grbl is performing when testing out a streaming interface. _This should be disabled by default._
 
 Use the table below enables and disable reporting options. Simply add the values listed of what you'd like to enable, then save it by sending Grbl your setting value. For example, the default report with machine position and no buffer data reports setting is `$10=1`. If work position and buffer data are desired, the setting will be `$10=2`.
@@ -228,7 +232,6 @@ NOTE: Check out config.h for more homing options for advanced users. You can dis
 
 ------
 
-
 ### $23 - Homing dir invert, mask
 
 By default, Grbl assumes your homing limit switches are in the positive direction, first moving the z-axis positive, then the x-y axes positive before trying to precisely locate machine zero by going back and forth slowly around the switch. If your machine has a limit switch in the negative direction, the homing direction mask can invert the axes' direction. It works just like the step port invert and direction port invert masks, where all you have to do is send the value in the table to indicate what axes you want to invert and search for in the opposite direction.
@@ -267,13 +270,13 @@ This sets the spindle speed for the maximum 5V PWM pin output. For example, if y
 
 ### $31 - Min spindle speed, RPM
 
-This sets the spindle speed for the minimum 0.02V PWM pin output (0V is disabled).  Lower RPM values are accepted by Grbl but the PWM output will not go below 0.02V, except when RPM is zero. If zero, the spindle is disabled and PWM output is 0V. 
+This sets the spindle speed for the minimum 0.02V PWM pin output (0V is disabled).  Lower RPM values are accepted by Grbl but the PWM output will not go below 0.02V, except when RPM is zero. If zero, the spindle is disabled and PWM output is 0V.
 
 ------
 
 ### $32 - Laser mode, boolean
 
-When enabled, Grbl will move continuously through consecutive `G1`, `G2`, or `G3` motion commands when programmed with a `S` spindle speed (laser power). The spindle PWM pin will be updated instantaneously through each motion without stopping. Please read the [GRBL laser documentation](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode) and your laser device documentation prior to using this mode. Lasers are very dangerous. They can instantly damage your vision permanently and cause fires. Grbl does not assume any responsibility for any issues the firmware may cause, as defined by its GPL license. 
+When enabled, Grbl will move continuously through consecutive `G1`, `G2`, or `G3` motion commands when programmed with a `S` spindle speed (laser power). The spindle PWM pin will be updated instantaneously through each motion without stopping. Please read the [GRBL laser documentation](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode) and your laser device documentation prior to using this mode. Lasers are very dangerous. They can instantly damage your vision permanently and cause fires. Grbl does not assume any responsibility for any issues the firmware may cause, as defined by its GPL license.
 
 When disabled, Grbl will operate as it always has, stopping motion with every `S` spindle speed command. This is the default operation of a milling machine to allow a pause to let the spindle change speeds.
 
@@ -282,7 +285,6 @@ When disabled, Grbl will operate as it always has, stopping motion with every `S
 ### $33 - Spindle PWM Frequency
 
 This is the frequency of the Spindle/laser PWM. The ESP32 must be restarted for this to take effect.
-
 
 ------
 
@@ -304,7 +306,7 @@ This is the PWM maximum value as a percentage. This is typically left at the def
 
 ------
 
-### $37 - Spindle Spin Up Delay in seconds 
+### $37 - Spindle Spin Up Delay in seconds
 
 This is the time that will given for the spindle to spin up to maximum RPM. The gcode following the speed change will wait until the spin up has completed.<br>
 Min: 0 seconds<br>
@@ -312,7 +314,7 @@ Max: 30 seconds
 
 ------
 
-### $38 - Spindle Spin Down Delay in seconds 
+### $38 - Spindle Spin Down Delay in seconds
 
 This is the time that will given for the spindle to spin down to minimum RPM. The gcode following the speed change will wait until the spin down has completed.<br>
 Min: 0 seconds<br>
@@ -320,12 +322,10 @@ Max: 30 seconds
 
 ------
 
+### $50, $51, $52, $53, $54 and $55 - Axis homing order, mask
 
-### $50, $51, $52, $53, $54 and $55 - Axis homing order, mask 
-
-This Setting tells Grbl the order of axes to home and how many to home in each cycle.<br> 
+This Setting tells Grbl the order of axes to home and how many to home in each cycle.<br>
 Example: $50=00000100  to home Z on the first cycle and $51=00000011 to home X and Y on the second cycle.
-
 
 | Setting Value | Mask (Binary) | X | Y | Z | A | B | C |
 |:-------------:|:-------------:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -344,7 +344,7 @@ Example: $50=00000100  to home Z on the first cycle and $51=00000011 to home X a
 
 ------
 
-### $60 - Flood Coolant start delay in seconds 
+### $60 - Flood Coolant start delay in seconds
 
 The delay in seconds after the turn on before more gcode will run.<br>
 Min: 0 seconds<br>
@@ -357,6 +357,72 @@ Max: 10 seconds
 The delay in seconds after the turn on before more gcode will run.<br>
 Min: 0 seconds<br>
 Max: 10 seconds
+
+------
+
+### $73 - WiFi Mode
+
+> **Available from Rabbit GRBL v1.6.0 and later.**
+
+Controls whether WiFi is enabled and how the machine connects to a network.
+
+| Value | Description |
+|:-----:|-------------|
+| `0`   | **WiFi Off** — WiFi is disabled. This is the default. |
+| `1`   | **Station Mode** — The machine connects to your existing WiFi router. |
+| `2`   | **Access Point Mode** — The machine creates its own WiFi hotspot that you connect to. |
+
+The new setting takes effect after a **reboot**.
+
+To enable WiFi in Station mode:
+```
+$73=1
+```
+
+To disable WiFi:
+```
+$73=0
+```
+
+> **Note:** WiFi and Bluetooth cannot be used at the same time. If your firmware was compiled with Bluetooth enabled, this setting will have no effect.
+
+For a complete guide on setting up WiFi, see the [WiFi Connection](WiFi-Connection) page.
+
+------
+
+### $74 - WiFi SSID
+
+> **Available from Rabbit GRBL v1.6.0 and later.**
+
+The name of the WiFi network (SSID).
+
+- In **Station Mode** (`$73=1`): enter the name of your WiFi router.
+- In **Access Point Mode** (`$73=2`): enter the name you want the machine's hotspot to have.
+
+Maximum length: **32 characters**.
+
+```
+$74=MyHomeNetwork
+```
+
+> If this is left empty and `$73` is set to `1` or `2`, WiFi will not start and the machine will print a warning message.
+
+------
+
+### $75 - WiFi Password
+
+> **Available from Rabbit GRBL v1.6.0 and later.**
+
+The password for the WiFi network.
+
+- In **Station Mode** (`$73=1`): the password of your WiFi router.
+- In **Access Point Mode** (`$73=2`): the password that clients must use to connect to the machine's hotspot.
+
+Maximum length: **64 characters**.
+
+```
+$75=MyPassword123
+```
 
 ------
 
@@ -401,8 +467,3 @@ This sets the maximum travel from end to end for each axis in mm. This is only u
 ### $180, $181, $182, $183, $184 and $185– [X,Y,Z,A,B,C] Backlash, mm or degrees
 
 This sets the backlash, sometimes called lash, play, or slop for each axis. If the axis is rotational then the unit of this setting is degrees, otherwise is millimeters. You can read more about the Backlash Compensation feature at [https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation](https://github.com/SourceRabbit/RabbitGRBL/wiki/Backlash-Compensation)
-
-------
-
-
-
