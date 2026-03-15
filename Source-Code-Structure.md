@@ -1,5 +1,3 @@
-# Source Code Structure
-
 This page describes the structure of the `RabbitGRBL/src` directory and explains the purpose of each module, folder, and key class.
 
 ---
