@@ -4,6 +4,7 @@
 * [How to Compile with Arduino IDE](https://github.com/SourceRabbit/RabbitGRBL/wiki/How-to-Compile-with-Arduino-IDE)
 * [Choose Machine Type](https://github.com/SourceRabbit/RabbitGRBL/wiki/Choose-Machine-Type)
 * [Enabling Bluetooth](https://github.com/SourceRabbit/RabbitGRBL/wiki/Enabling-Bluetooth)
+* [Enabling WiFi](https://github.com/SourceRabbit/RabbitGRBL/wiki/Enabling-WiFi)
 
 ### Settings
 * [Rabbit GRBL Settings](https://github.com/SourceRabbit/RabbitGRBL/wiki/Rabbit-GRBL-Settings)
