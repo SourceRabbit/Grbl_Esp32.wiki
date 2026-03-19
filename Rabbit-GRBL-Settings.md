@@ -32,8 +32,8 @@ To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit G
 | $21=0        | [Hard limits, boolean](#21---hard-limits-boolean)                   |
 | $22=1        | [Homing cycle, boolean](#22---homing-cycle-boolean)                 |
 | $23=0        | [Homing dir invert, mask](#23---homing-dir-invert-mask)             |
-| $24=25.000   | [Homing feed, mm/min](#24---homing-feed-mmmin)                      |
-| $25=500.000  | [Homing seek, mm/min](#25---homing-seek-mmmin)                      |
+| $24=60.000   | [Homing feed, mm/min](#24---homing-feed-mmmin)                      |
+| $25=2000.000  | [Homing seek, mm/min](#25---homing-seek-mmmin)                      |
 | $26=250      | [Homing debounce, milliseconds](#26---homing-debounce-milliseconds) |
 | $27=1.000    | [Homing pull-off, mm](#27---homing-pull-off-mm)                     |
 | $30=1000.    | [Max spindle speed, RPM](#30---max-spindle-speed-rpm)               |
