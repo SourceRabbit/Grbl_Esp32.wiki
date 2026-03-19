@@ -28,7 +28,6 @@ To view the Rabbit GRBL settings, send the `$$` command to Rabbit GRBL. Rabbit G
 | $10=1        | [Status report, mask](#10---status-report-mask)                     |
 | $11=0.010    | [Junction deviation, mm](#11---junction-deviation-mm)               |
 | $12=0.002    | [Arc tolerance, mm](#12--arc-tolerance-mm)                          |
-| $13=0        | [Report inches, boolean](#13---report-inches-boolean)               |
 | $20=0        | [Soft limits, boolean](#20---soft-limits-boolean)                   |
 | $21=0        | [Hard limits, boolean](#21---hard-limits-boolean)                   |
 | $22=1        | [Homing cycle, boolean](#22---homing-cycle-boolean)                 |
@@ -189,12 +188,6 @@ How we calculate it is a bit complicated, but, in general, higher values gives f
 Grbl renders G2/G3 circles, arcs, and helices by subdividing them into teeny tiny lines, such that the arc tracing accuracy is never below this value. You will probably never need to adjust this setting, since `0.002mm` is well below the accuracy of most all CNC machines. But if you find that your circles are too crude or arc tracing is performing slowly, adjust this setting. Lower values give higher precision but may lead to performance issues by overloading Grbl with too many tiny lines. Alternately, higher values traces to a lower precision, but can speed up arc performance since Grbl has fewer lines to deal with.
 
 For the curious, arc tolerance is defined as the maximum perpendicular distance from a line segment with its end points lying on the arc, aka a chord. With some basic geometry, we solve for the length of the line segments to trace the arc that satisfies this setting. Modeling arcs in this way is great, because the arc line segments automatically adjust and scale with length to ensure optimum arc tracing performance, while never losing accuracy.
-
-------
-
-### $13 - Report inches, boolean
-
-Rabbit GRBL has a real-time positioning reporting feature to provide a user feedback on where the machine is exactly at that time, as well as, parameters for coordinate offsets and probing. By default, it is set to report in mm, but by sending a `$13=1` command, you send this boolean flag to true and these reporting features will now report in inches. `$13=0` to set back to mm.
 
 ------
 
