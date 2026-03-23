@@ -18,18 +18,18 @@ You will need:
 Connect to your machine via USB as you normally would, open the console in your CNC control software (Gcode Sender), and type the following three commands one at a time. Press **Enter** after each one.
 
 **Set the WiFi mode to ON:**
-```
+```text
 $73=1
 ```
 
 **Set your WiFi network name:**
-```
+```text
 $74=YourNetworkName
 ```
 *(Replace `YourNetworkName` with the actual name of your WiFi)*
 
 **Set your WiFi password:**
-```
+```text
 $75=YourPassword
 ```
 *(Replace `YourPassword` with your actual WiFi password)*
@@ -46,11 +46,13 @@ Turn the machine **off**, wait a couple of seconds, then turn it **back on**.
 
 After rebooting, keep your USB cable connected and look at the console in your CNC software. Within a few seconds you should see a message like this:
 
-```
+```text
 [MSG:WiFi connected - IP: 192.168.1.105:5001]
 ```
 
 **Write down the numbers** — for example `192.168.1.105` and the port `5001`. You will need them in the next step.
+
+> 💡 The default TCP port for Rabbit GRBL WiFi connections is `5001`.
 
 > ⚠️ If you don't see this message, or you see `[MSG:WiFi connection failed]`, check that your network name and password are correct (Step 1) and reboot again.
 
@@ -58,10 +60,10 @@ After rebooting, keep your USB cable connected and look at the console in your C
 
 ## Step 4 — Connect your CNC software over WiFi
 
-In your CNC software (for example SourceRabbit Focus), instead of choosing a USB/COM port, look for a **Network** or **TCP** connection option and enter:
+In your CNC software (for example [SourceRabbit Focus](https://www.sourcerabbit.com/Shop/pr-i-91-t-focus-cnc-control-software.htm)), instead of choosing a USB/COM port, look for a **Network** or **TCP** connection option and enter:
 
 - **IP Address:** the numbers you wrote down (e.g. `192.168.1.105`)
-- **Port:** `5001`
+- **Port:** `5001` *(default TCP port)*
 
 You are now connected wirelessly! You can unplug the USB cable.
 
@@ -70,7 +72,7 @@ You are now connected wirelessly! You can unplug the USB cable.
 ## To Turn WiFi Off
 
 If you ever want to turn WiFi off, just send:
-```
+```text
 $73=0
 ```
 Then reboot the machine.
